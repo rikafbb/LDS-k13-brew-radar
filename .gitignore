@@ -1,1 +1,10 @@
-
+.env
+.env.*
+!.env.example
+data/mentah/
+data/masuk/
+*.sqlite
+*.duckdb
+__pycache__/
+.venv/
+node_modules/

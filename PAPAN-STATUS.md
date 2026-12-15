@@ -10,3 +10,10 @@ Draf disiapkan dengan Codex. Tinjauan kelompok masih diperlukan.
 | Tugas Besar | Satu dashboard empat analitik, pembaruan data terjadwal, evaluasi ulang, memo dan dokumentasi | final |
 
 Status TK1: draf keputusan dan kamus data tersedia untuk review. Sumber tambahan dan kelengkapan Paket Dasar masih perlu diverifikasi. Tautkan release ke README setelah tag diterbitkan.
+
+## Pemeriksaan TK1
+
+- Keputusan mingguan dan empat pertanyaan tersedia.
+- Dataset utama Kaggle, dua sumber konteks, kamus, dan sampel tersedia.
+- Pembanding berdasarkan dokumentasi Square dan Excel tersedia. Uji langsung Square belum dilakukan.
+- Peninjauan anggota dan status undangan pemantau masih perlu dikonfirmasi oleh tim.

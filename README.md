@@ -1,13 +1,13 @@
 # LDS-k13-brew-radar
 
-[Lihat Papan Status proyek](PAPAN-STATUS.md) untuk progres TK1 dan target release.
+[Papan Status](PAPAN-STATUS.md) · [Asal-usul data](README_data.md) · [Inventaris sumber](01-riset/sumber-data.md) · [Rencana data](01-riset/rencana-data.md)
 
 # ☕ brew-radar
 ### Turning Coffee Transactions into Business Insights
 
 *brew-radar* merupakan proyek analisis data yang berfokus pada eksplorasi histori transaksi penjualan kedai kopi untuk menghasilkan insight dan rekomendasi bisnis berbasis data.
 
-Proyek ini bertujuan membantu pemilik atau manajer kedai kopi memahami pola penjualan, mengidentifikasi performa produk, memetakan waktu operasional dengan aktivitas transaksi tertinggi, serta menemukan peluang strategi bundling berdasarkan pola pembelian pelanggan.
+Proyek ini bertujuan membantu pemilik atau manajer kedai kopi memahami pola penjualan, mengidentifikasi performa produk, memetakan waktu operasional dengan aktivitas transaksi tertinggi, serta memperkirakan kebutuhan persediaan produk prioritas.
 
 ---
 
@@ -34,20 +34,18 @@ Mengidentifikasi kategori dan produk berdasarkan kuantitas penjualan serta kontr
 ### 2.2 Peak Hours Analysis
 Menganalisis distribusi transaksi berdasarkan waktu, tanggal, hari, dan lokasi cabang untuk mengidentifikasi periode dengan aktivitas transaksi tertinggi maupun terendah.
 
-### 2.3 Bundling Opportunity
-Mengidentifikasi kombinasi produk atau kategori yang sering dibeli secara bersamaan untuk menemukan peluang pengembangan paket bundling berdasarkan pola pembelian pelanggan.
+### 2.3 Perencanaan persediaan
+
+Manajer menentukan jumlah unit produk prioritas yang perlu disiapkan per cabang untuk tujuh hari berikutnya. Analisis bundling menunggu sumber dengan ID pesanan yang menghubungkan beberapa produk.
 
 ## 3. Research Questions
 
-Proyek ini berangkat dari empat pertanyaan analitik utama:
+1. **Deskriptif.** Berapa unit dan pendapatan menurut cabang, produk, dan waktu?
+2. **Diagnostik.** Produk dan slot waktu mana yang paling berkontribusi terhadap perubahan penjualan antarminggu?
+3. **Prediktif.** Berapa unit produk prioritas yang diperkirakan terjual setiap hari selama tujuh hari berikutnya?
+4. **Preskriptif.** Berapa unit yang sebaiknya disiapkan dengan kapasitas yang tersedia?
 
-1.⁠ ⁠*Menu & Revenue:* Kategori, jenis, dan detail produk apa saja yang memberikan kontribusi terbesar terhadap kuantitas penjualan dan pendapatan, serta produk mana yang memiliki performa terendah?
-
-2.⁠ ⁠*Peak Hours & Time Patterns:* Pada jam dan hari apa transaksi mengalami peningkatan atau penurunan, serta bagaimana perbedaannya antar lokasi cabang?
-
-3.⁠ ⁠*Price & Volume Distribution:* Bagaimana distribusi harga satuan dan jumlah pembelian pada setiap kategori produk?
-
-4.⁠ ⁠*Bundling Opportunities:* Kombinasi kategori, jenis, atau varian produk apa yang memiliki potensi untuk dikembangkan menjadi paket bundling berdasarkan pola pembelian pelanggan?
+Baca [keputusan dan pertanyaan analitik](01-riset/keputusan-dan-pertanyaan.md) untuk pemetaan bukti.
 
 ## 4. Dataset
 
@@ -99,8 +97,8 @@ Pendekatan analisis yang direncanakan dalam proyek ini meliputi:
 | Menu Performance | Sales & Revenue Analysis |
 | Peak Hours | Temporal Analysis |
 | Price & Volume | Descriptive Statistics & Distribution Analysis |
-| Bundling Opportunity | Market Basket Analysis |
-| Product Association | Apriori / FP-Growth |
+| Demand Forecast | Baseline musiman dan perbandingan MAE |
+| Stock Planning | Simulasi jumlah unit dengan batas kapasitas |
 
 Pemilihan metode akan disesuaikan dengan karakteristik dataset dan hasil eksplorasi data.
 
@@ -111,7 +109,7 @@ Hasil yang diharapkan dari proyek brew-radar meliputi:
 •⁠  ⁠*Product Insights:* Identifikasi produk unggulan dan produk dengan performa penjualan rendah.
 •⁠  ⁠*Operational Insights:* Informasi pola jam ramai dan jam sepi untuk mendukung pengaturan operasional.
 •⁠  ⁠*Pricing Insights:* Pemahaman mengenai distribusi harga dan volume pembelian berdasarkan kategori produk.
-•⁠  ⁠*Bundling Recommendations:* Rekomendasi kombinasi produk berdasarkan pola pembelian pelanggan.
+- **Saran persediaan.** Simulasi jumlah unit yang disiapkan per cabang.
 
 Hasil analisis diharapkan dapat menjadi dasar pertimbangan dalam menentukan strategi penjualan dan pengelolaan operasional kedai kopi.
 
@@ -132,7 +130,7 @@ LDS-k13-brew-radar/
 │
 ├── data/
 │   └── sample/
-│       └── Coffee Shop Sales.xlsx
+│       └── coffee-shop-sales-sampel.csv
 │
 ├── .gitignore
 ├── AGENTS.md
@@ -157,7 +155,7 @@ LDS-k13-brew-radar/
 | ⁠ SKILL-TERPASANG.md ⁠ | Dokumentasi skill yang digunakan |
 | ⁠ README.md ⁠ | Dokumentasi utama proyek |
 
-Catatan: ⁠ kamus-data.md ⁠ merupakan file dokumentasi yang direncanakan untuk ditambahkan ke direktori ⁠ 01-riset/ ⁠.
+Lihat [kamus data](kamus-data.md) untuk definisi kolom.
 
 ## 8. Data Governance
 

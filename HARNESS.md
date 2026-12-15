@@ -75,3 +75,7 @@
 - Pengujian `git commit` dan `git push` dari Google Antigravity.
 - Pengujian pembacaan dan kepatuhan instruksi pada `AGENTS.md`.
 - Pengujian pencatatan aktivitas pada `LOG-AI.md` serta penggunaan skill pada `SKILL-TERPASANG.md`.
+
+## Lingkungan Codex untuk TK1
+
+Codex membantu membaca Atlas, mengolah sampel XLSX, memeriksa metadata sumber, dan mengunggah dokumen. Ekspor lokal dijalankan di Windows dengan PowerShell. Prototipe memakai Node.js 26.14.0 dan SQLite bawaan. Versi Google Antigravity milik anggota belum diverifikasi.

@@ -10,7 +10,7 @@ Manajer kedai perlu menentukan jumlah unit produk prioritas yang disiapkan di se
 | Spreadsheet dengan pivot | Untuk satu cabang, periode pendek, atau saat tim perlu mengoreksi data secara manual | Evaluasi model dan pembaruan lintas cabang memerlukan langkah tambahan |
 | Brew Radar | Untuk membandingkan beberapa cabang dan menguji saran penyiapan unit setiap minggu | Butuh data penjualan yang bisa diperbarui dan batas kapasitas agar saran dapat dipakai secara operasional |
 
-Alternatif di atas membandingkan pendekatan umum. Bukti uji produk sejenis dan tautan hasil riset masih perlu ditambahkan setelah tim meninjau produk yang dipilih.
+Alternatif di atas membandingkan pendekatan umum. Perbandingan dokumentasi resmi tercatat di bagian Bukti pembanding.
 
 ## Batas data dan kriteria keputusan
 
@@ -20,4 +20,9 @@ Saat evaluasi model, bandingkan galat dengan cara yang sederhana, seperti penjua
 
 Rincian pengguna dan empat pertanyaan ada di [keputusan dan pertanyaan analitik](01-riset/keputusan-dan-pertanyaan.md).
 
-Draf disiapkan dengan Codex. Tinjauan anggota dan verifikasi alternatif masih diperlukan.
+Draf disiapkan dengan Codex. Tinjauan anggota dan uji produk secara langsung masih diperlukan.
+
+## Bukti pembanding
+
+- [Square for Retail](https://squareup.com/help/us/en/article/8652-troubleshoot-sell-through-reports) mendokumentasikan rasio produk terjual, kecepatan penjualan, dan prediksi stok. Ini relevan saat kedai sudah memakai Square dan rutin mencatat persediaan. Penilaian berdasarkan dokumentasi resmi. Akses akun berbayar dan pengujian langsung belum dilakukan.
+- [Dashboard Excel dengan PivotTable dan PivotChart](https://support.microsoft.com/en-us/excel/create-and-share-a-dashboard-with-excel-and-microsoft-groups) memberi cara untuk meringkas data serta membuat grafik yang bisa difilter. Ini cocok untuk eksplorasi cepat. Evaluasi prediksi dan pengujian rekomendasi membutuhkan proses tambahan. Penilaian berdasarkan panduan resmi.
