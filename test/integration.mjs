@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { once } from 'node:events';
+import { request } from 'node:http';
+import { fileURLToPath } from 'node:url';
 import { mkdtempSync,mkdirSync,readFileSync,writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -69,3 +71,28 @@ try{
   db.close();
 }
 console.log('Lulus: data asli, 8 query, ramalan dan saran, pemisahan proyek, rollback, impor HTTP, dua refresh, deduplikasi dan timer.');
+
+const reviewHost='review.example.test';
+const review=spawn(process.execPath,[fileURLToPath(new URL('../dashboard/server.mjs',import.meta.url))],{
+  env:{...process.env,BREW_DB:path,PORT:'3490',BREW_REVIEW_ORIGIN:'https://'+reviewHost,BREW_REVIEW_PROJECT:String(main)},
+  stdio:['ignore','pipe','inherit']
+});
+const reviewFetch=(route,method='GET',host=reviewHost)=>new Promise((resolve,reject)=>{
+  const req=request({hostname:'127.0.0.1',port:3490,path:route,method,headers:{host}},res=>{
+    let body='';
+    res.on('data',chunk=>{body+=chunk});
+    res.on('end',()=>resolve({status:res.statusCode,data:JSON.parse(body)}));
+  });
+  req.on('error',reject);
+  req.end();
+});
+try{
+  await Promise.race([once(review.stdout,'data'),new Promise((_,reject)=>{const timer=setTimeout(()=>reject(Error('Mode peninjauan tidak merespons')),4000);timer.unref()})]);
+  assert.equal((await reviewFetch('/api/config')).data.review,true);
+  assert.deepEqual((await reviewFetch('/api/projects')).data.map(x=>x.id),[main]);
+  assert.equal((await reviewFetch('/api/projects/'+other+'/report')).status,400);
+  assert.equal((await reviewFetch('/api/projects/'+main+'/report')).data.logs.length,0);
+  assert.equal((await reviewFetch('/api/projects','POST')).status,405);
+  assert.equal((await reviewFetch('/api/config','GET','other.example.test')).status,403);
+}finally{review.kill()}
+console.log('Lulus: mode review hanya-baca, satu proyek, pemisahan data dan hostname.');

@@ -1,20 +1,53 @@
 <!doctype html>
 <html lang="id">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Brew Radar · Dasbor penjualan</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Brew Radar — Analitik kedai</title>
 <link rel="stylesheet" href="/style.css"><script type="module" src="/app.mjs"></script>
 </head>
-<body><main>
-<header class="masthead"><div><p class="eyebrow">Analitik kedai kopi</p><h1>Brew Radar</h1><p>Rencanakan persediaan dari histori transaksi.</p></div><a href="/template.csv" download>Unduh template CSV</a></header>
-<section class="controls" aria-label="Pengaturan data">
-<label>Proyek <select id="project"></select></label>
-<label>Cabang <select id="branch"></select></label>
-<button id="refresh" type="button">Periksa folder masuk</button>
-<details><summary>Buat proyek untuk data sendiri</summary><form id="create"><label>Nama proyek <input name="name" required maxlength="80"></label><label>Mata uang <input name="currency" required minlength="3" maxlength="3" value="IDR"></label><button>Buat proyek</button></form></details>
-<details><summary>Impor transaksi CSV</summary><form id="upload"><label>Berkas CSV <input name="csv" type="file" accept=".csv,text/csv" required></label><button>Impor ke proyek ini</button></form><p id="inbox"></p></details>
-<details><summary>Tambah satu transaksi</summary><form id="manual"><label>ID transaksi <input name="transaction_id" required maxlength="160"></label><label>Tanggal <input type="date" name="transaction_date" required></label><label>Waktu <input type="time" name="transaction_time" required></label><label>Unit <input type="number" name="transaction_qty" min="1" max="1000000" required></label><label>Cabang <input name="store_location" required maxlength="160"></label><label>Produk <input name="product_detail" required maxlength="160"></label><label>Kategori <input name="product_category" required maxlength="160"></label><label>Harga satuan <input type="number" name="unit_price" min="0" step="0.01" required></label><button>Simpan transaksi</button></form></details>
-<p id="status" role="status" aria-live="polite"></p>
-</section>
-<div id="result"></div>
-</main></body></html>
+<body>
+<a href="#main" class="skip">Lewati ke konten</a>
+<div class="shell">
+<aside class="sidebar">
+  <div class="identity"><span class="monogram" aria-hidden="true">br</span><div><strong>Brew Radar</strong><small>Analitik kedai</small></div></div>
+  <nav id="navigation" aria-label="Bagian dashboard">
+    <button data-view="overview" type="button" aria-current="page"><span aria-hidden="true">⊞</span>Ringkasan</button>
+    <button data-view="diagnostic" type="button"><span aria-hidden="true">↗</span>Perubahan</button>
+    <button data-view="forecast" type="button"><span aria-hidden="true">≈</span>Prediksi</button>
+    <button data-view="plan" type="button"><span aria-hidden="true">✓</span>Rencana stok</button>
+    <button data-view="data" type="button"><span aria-hidden="true">⇥</span>Kelola data</button>
+  </nav>
+  <p class="workspace-note"><span aria-hidden="true"></span> Penyimpanan lokal</p>
+</aside>
+<main id="main">
+  <header class="toolbar">
+    <div id="context" class="context"><strong>Workspace</strong><small id="period">Memuat periode data</small></div>
+    <div class="filters"><label>Proyek<select id="project"></select></label><label>Cabang<select id="branch"></select></label><button type="button" id="add" class="primary">Tambah data</button></div>
+  </header>
+  <div id="result"></div>
+  <section id="data-tools" hidden>
+    <div class="page-heading"><div><p class="kicker">Workspace</p><h1>Kelola data</h1><p>Transaksi ditambahkan ke proyek yang sedang dipilih.</p></div><a href="/template.csv" download class="secondary">Unduh template CSV</a></div>
+    <div class="two data-grid">
+      <div class="panel"><h2>Impor transaksi CSV</h2><p>Gunakan template untuk memeriksa nama kolom dan format tanggal.</p>
+        <form id="upload"><label>Berkas CSV<input name="csv" type="file" accept=".csv,text/csv" required></label><button class="primary">Impor ke proyek ini</button></form>
+      </div>
+      <div class="panel"><h2>Buat proyek</h2><p>Pakailah satu proyek untuk setiap kumpulan data penjualan.</p>
+        <form id="create"><label>Nama proyek<input name="name" required maxlength="80"></label><label>Mata uang<input name="currency" required minlength="3" maxlength="3" value="IDR"></label><button class="secondary">Buat proyek</button></form>
+      </div>
+    </div>
+    <details class="panel manual" id="manual-panel"><summary>Masukkan satu transaksi</summary>
+      <form id="manual" class="manual-fields">
+        <label>ID transaksi<input name="transaction_id" required maxlength="160"></label><label>Tanggal<input type="date" name="transaction_date" required></label>
+        <label>Waktu<input type="time" name="transaction_time" required></label><label>Unit<input type="number" name="transaction_qty" min="1" max="1000000" required></label>
+        <label>Cabang<input name="store_location" required maxlength="160"></label><label>Produk<input name="product_detail" required maxlength="160"></label>
+        <label>Kategori<input name="product_category" required maxlength="160"></label><label>Harga satuan<input type="number" name="unit_price" min="0" step="0.01" required></label>
+        <button class="primary">Simpan transaksi</button>
+      </form>
+    </details>
+    <div class="panel"><div class="panel-head"><div><h2>Pembaruan dari folder masuk</h2><p id="inbox">Buat proyek untuk menentukan folder masuk.</p></div><button class="secondary" id="refresh" type="button">Periksa sekarang</button></div></div>
+    <div id="data-history"></div>
+  </section>
+  <p id="status" role="status" aria-live="polite"></p>
+</main>
+</div>
+</body></html>

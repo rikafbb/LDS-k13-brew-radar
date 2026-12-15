@@ -232,3 +232,9 @@ node test/integration.mjs data/mentah/coffee.csv
 ```
 
 Lihat [hasil query](sql/tafsiran.md), [uji model](model/hasil-evaluasi.md), [simulasi persediaan](preskriptif/rekomendasi.md), dan [checklist](CHECKLIST.md).
+
+## Peninjauan lewat URL HTTPS
+
+Versi lokal mendukung input dan impor. Jika dosen perlu mengakses melalui tautan, jalankan mode peninjauan pada host dengan reverse proxy HTTPS. Buat SQLite khusus demo dari workbook Kaggle pada instalasi terpisah. Gunakan salinan database demo tersebut di host peninjauan. Jangan gunakan database yang berisi transaksi pengguna nyata.
+
+Atur `BREW_REVIEW_ORIGIN=https://dashboard.domain-kelompok`, `BREW_REVIEW_PROJECT=1`, dan `BREW_DB` ke database demo. Server menampilkan satu proyek dan menolak perubahan dari web. Jadikan `127.0.0.1:3476` sebagai upstream reverse proxy dan teruskan host eksternal sesuai origin. Jika server berada dalam jaringan container privat, opsi `BREW_BIND=0.0.0.0` tersedia khusus mode peninjauan. Sediakan akses database baca pada akun proses. Lihat [langkah persiapan publikasi](PENINJAUAN.md).

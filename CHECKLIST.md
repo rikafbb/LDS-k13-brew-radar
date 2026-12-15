@@ -34,5 +34,7 @@ Pemeriksaan 15 Desember 2026. [P8](https://atlas.stdsquare.com/tambahan/lab-sain
 - [x] Memo, laporan, slide PDF dan notebook audit disiapkan dari bukti historis.
 - [ ] Kumpulkan transaksi aktual atau data baru yang boleh digunakan selama beberapa minggu. Data uji tidak dihitung sebagai log operasional.
 - [ ] Uji README oleh orang di luar kelompok dan jalankan notebook di Colab. Verifikasi akses dosen lewat URL yang dipilih tim.
-- [ ] Untuk URL tayang bersama, siapkan hosting. Jika data pengguna perlu dipisahkan dalam satu server, tambahkan login, otorisasi proyek, dan penyimpanan persisten. Versi ini berjalan lokal per instalasi.
+- [x] Tampilan desktop dan ponsel diuji. Empat analitik memiliki navigasi tersendiri dan opsi impor berada di Kelola data.
+- [x] Mode peninjauan baca-saja dari satu database demo diuji. Server membatasi proyek dan menolak unggahan pada mode ini.
+- [ ] Aktifkan host HTTPS untuk peninjauan dosen. Pengguna independen dapat menjalankan instalasi lokal masing-masing. Penggunaan bersama dengan data privat membutuhkan penyimpanan persisten, login, dan otorisasi proyek.
 - [ ] Lengkapi evaluasi akhir dan memo setelah beberapa minggu, lalu terbitkan tag titik cek dan release final sesuai jadwal dosen.
