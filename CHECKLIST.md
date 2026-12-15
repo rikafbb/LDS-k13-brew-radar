@@ -34,8 +34,8 @@ Pemeriksaan 15 Desember 2026. [P8](https://atlas.stdsquare.com/tambahan/lab-sain
 - [x] Memo, laporan, slide PDF dan notebook audit disiapkan dari bukti historis.
 - [x] Empat pembaruan mingguan direplay dari transaksi asli Kaggle. Keempat batch dan 36 evaluasi ulang terdokumentasi. Ini bukti simulasi historis.
 - [ ] Konfirmasi apakah replay historis diterima sebagai bukti pengumpulan. Jika dosen meminta empat minggu penggunaan aktual, kumpulkan log baru selama periode yang ditetapkan.
-- [ ] Uji README oleh orang di luar kelompok dan jalankan notebook di Colab. Verifikasi akses dosen lewat URL yang dipilih tim.
+- [ ] Uji README oleh orang di luar kelompok dan jalankan notebook di Colab. Minta dosen atau pemantau membuka tautan yang telah terbit.
 - [x] Tampilan desktop dan ponsel diuji. Empat analitik memiliki navigasi tersendiri dan opsi impor berada di Kelola data.
 - [x] Mode peninjauan baca-saja dari satu database demo diuji. Server membatasi proyek dan menolak unggahan pada mode ini.
-- [ ] Aktifkan host HTTPS untuk peninjauan dosen. Pengguna independen dapat menjalankan instalasi lokal masing-masing. Penggunaan bersama dengan data privat membutuhkan penyimpanan persisten, login, dan otorisasi proyek.
+- [x] [Dashboard HTTPS Cloudflare Pages](https://brew-radar-k13.pages.dev/) tayang dan diuji. Versi publik memakai snapshot historis baca-saja. Impor, penyimpanan, dan pembaruan terjadwal tetap dijalankan melalui aplikasi SQLite lokal.
 - [ ] Lengkapi evaluasi akhir dan memo setelah beberapa minggu, lalu terbitkan tag titik cek dan release final sesuai jadwal dosen.
