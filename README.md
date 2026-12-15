@@ -249,3 +249,7 @@ node etl/replay.mjs data/mentah/coffee.csv log/replay
 ```
 
 Skrip membangun database sementara dari 116.057 transaksi hingga 2 Juni 2023. Empat batch transaksi asli berikutnya dimasukkan melalui folder masuk yang sama dengan proses operasional. Setiap batch diuji ulang agar tidak menggandakan data. Hasilnya mencakup jumlah transaksi, MAE per produk-cabang, dan simulasi stok. Bukti ini ditandai sebagai replay historis karena dijalankan dalam satu sesi.
+
+### Notebook mandiri untuk verifikasi
+
+[Notebook verifikasi](notebook/verifikasi-colab.ipynb) memuat ringkasan agregat publik dan pemeriksaan angka TK2, TK3, serta empat batch historis. Seluruh sel lulus di Python lokal. Untuk verifikasi Colab, buka file notebook ini dan jalankan semua sel. Notebook tidak memerlukan workbook atau ZIP tambahan.

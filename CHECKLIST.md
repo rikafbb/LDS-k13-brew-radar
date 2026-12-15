@@ -17,15 +17,17 @@ Pemeriksaan 15 Desember 2026. [P8](https://atlas.stdsquare.com/tambahan/lab-sain
 - [x] Database SQLite dapat dibuat ulang. ERD dan skrip sesuai.
 - [x] Laporan mutu data, lima SQL deskriptif dan tiga SQL diagnostik, CSV hasil serta interpretasi tersedia.
 - [x] Impor 149.116 baris diverifikasi dan angka D4 Lower Manhattan cocok dengan dashboard.
-- [ ] Anggota mengecek ulang angka langsung dari workbook. Terbitkan release tugas-2 sesuai urutan kelas.
+- [x] Rekalkulasi independen dari workbook oleh Codex cocok dengan D4. Lower Manhattan tercatat 47.782 transaksi, 71.742 unit, dan USD 230.057,25.
+
+- [ ] Catat pengecekan anggota dari workbook. Terbitkan release tugas-2 sesuai urutan kelas.
 
 ## TK3
 
 - [x] Dashboard membaca SQLite. Empat analitik terhubung dalam satu aplikasi.
 - [x] Model dan baseline dinilai pada holdout kronologis yang sama. Pemilihan metode memakai periode validasi sebelumnya.
 - [x] Rekomendasi numerik, parameter kapasitas dan cadangan, serta simulasi terhadap periode uji tersedia.
-- [ ] Konfirmasi kapasitas operasional jika rekomendasi akan digunakan di kedai dan catat satu hitung MAE yang diverifikasi anggota.
-- [ ] Peninjauan paket dan release tugas-3 sesuai jadwal.
+- [x] Rekalkulasi independen dari workbook menghasilkan MAE Peppermint Lg 4,625 unit dan baseline 5,0714 unit pada 14 hari uji.
+- [ ] Catat pengecekan MAE oleh anggota. Konfirmasi kapasitas jika memakai saran secara operasional. Tinjau dan terbitkan release tugas-3 sesuai jadwal.
 
 ## Tugas Besar
 
@@ -34,8 +36,13 @@ Pemeriksaan 15 Desember 2026. [P8](https://atlas.stdsquare.com/tambahan/lab-sain
 - [x] Memo, laporan, slide PDF dan notebook audit disiapkan dari bukti historis.
 - [x] Empat pembaruan mingguan direplay dari transaksi asli Kaggle. Keempat batch dan 36 evaluasi ulang terdokumentasi. Ini bukti simulasi historis.
 - [ ] Konfirmasi apakah replay historis diterima sebagai bukti pengumpulan. Jika dosen meminta empat minggu penggunaan aktual, kumpulkan log baru selama periode yang ditetapkan.
-- [ ] Uji README oleh orang di luar kelompok dan jalankan notebook di Colab. Minta dosen atau pemantau membuka tautan yang telah terbit.
+- [x] Notebook mandiri tanpa workbook lulus seluruh sel Python lokal. Lihat [bukti audit](test/audit-angka.md).
+- [ ] Verifikasi eksekusi notebook di Colab dan minta orang di luar kelompok menguji README. Minta dosen atau pemantau membuka tautan yang telah terbit.
 - [x] Tampilan desktop dan ponsel diuji. Empat analitik memiliki navigasi tersendiri dan opsi impor berada di Kelola data.
 - [x] Mode peninjauan baca-saja dari satu database demo diuji. Server membatasi proyek dan menolak unggahan pada mode ini.
 - [x] [Dashboard HTTPS Cloudflare Pages](https://brew-radar-k13.pages.dev/) tayang dan diuji. Versi publik memakai snapshot historis baca-saja. Impor, penyimpanan, dan pembaruan terjadwal tetap dijalankan melalui aplikasi SQLite lokal.
 - [ ] Lengkapi evaluasi akhir dan memo setelah beberapa minggu, lalu terbitkan tag titik cek dan release final sesuai jadwal dosen.
+
+## Status pengumpulan di GitHub
+
+Audit API menemukan satu draf final dan tidak menemukan release yang telah diterbitkan atau tag tahap. Cloudflare dapat dibuka pada HTTPS. Akses pemantau, penerimaan replay oleh dosen, dan review pihak luar belum terbukti melalui audit teknis.
