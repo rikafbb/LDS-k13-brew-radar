@@ -10,6 +10,6 @@
 | Cabang | 3 |
 | Transformasi | Serial tanggal dan waktu Excel menjadi ISO. Harga disimpan sebagai integer sen. Selisih floating-point pada workbook yang merepresentasikan harga tepat dua desimal dinormalisasi. |
 
-Seluruh batch ditolak bila ada kolom wajib kosong, nilai tidak valid, atau ID lama dengan isi berbeda. Baris yang identik dilewati agar data tidak bertambah saat file yang sama masuk kembali. Pengujian konflik, nilai tanggal tidak valid, pemrosesan ulang, dan pemisahan proyek menggunakan data uji yang tidak masuk ke angka sumber.
+Kami menolak seluruh batch bila ada kolom wajib kosong, nilai tidak valid, atau ID lama dengan isi berbeda. Baris yang identik dilewati agar data tidak bertambah saat file yang sama masuk kembali. Pengujian konflik, nilai tanggal tidak valid, pemrosesan ulang, dan pemisahan proyek menggunakan data uji yang tidak masuk ke angka sumber.
 
-Data ini merekam unit terjual. Hari tanpa transaksi untuk suatu cabang ditandai sebagai hari tanpa observasi pada model. Untuk hari cabang yang teramati, produk yang tidak muncul mendapat nol unit terjual.
+Data kami merekam unit terjual. Kami menandai hari tanpa transaksi cabang sebagai hari tanpa observasi pada model. Untuk hari cabang yang teramati, produk yang tidak muncul mendapat nol unit terjual.

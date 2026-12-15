@@ -1,6 +1,6 @@
 # Tafsiran hasil 8 query
 
-Bukti berasal dari impor bersih Coffee Shop Sales pada database proyek Maven Roasters. CSV pada folder [hasil](hasil/) dapat dibuat ulang dengan skrip ETL. Query filter cabang pada dasbor memakai SQL yang sama.
+Kami menjalankan delapan query dari database Maven Roasters setelah impor Coffee Shop Sales. Kami menyertakan CSV di folder [hasil](hasil/), yang dapat dibuat ulang lewat ETL. Dashboard memakai query yang sama untuk filter cabang.
 
 | Query | Tafsiran bukti |
 |---|---|

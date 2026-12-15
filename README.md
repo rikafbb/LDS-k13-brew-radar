@@ -1,215 +1,56 @@
-# LDS-k13-brew-radar
+# Brew Radar
 
-[Papan Status](PAPAN-STATUS.md) · [Asal-usul data](README_data.md) · [Inventaris sumber](01-riset/sumber-data.md) · [Rencana data](01-riset/rencana-data.md)
+Kami dari Kelompok K13 mengembangkan Brew Radar untuk membantu manajer kedai kopi memperkirakan berapa unit produk prioritas yang perlu disiapkan tiap cabang untuk tujuh hari ke depan. Kami menyatukan penjualan, perubahan antarminggu, prediksi, dan simulasi persediaan dalam satu dashboard.
 
-# ☕ brew-radar
-### Turning Coffee Transactions into Business Insights
+[Dashboard online](https://brew-radar-k13.pages.dev/) · [Panduan CSV](PANDUAN-CSV.md) · [Papan Status](PAPAN-STATUS.md) · [Release final](https://github.com/rikafbb/LDS-k13-brew-radar/releases/tag/final)
 
-*brew-radar* merupakan proyek analisis data yang berfokus pada eksplorasi histori transaksi penjualan kedai kopi untuk menghasilkan insight dan rekomendasi bisnis berbasis data.
+## Cara memakai dashboard
 
-Proyek ini bertujuan membantu pemilik atau manajer kedai kopi memahami pola penjualan, mengidentifikasi performa produk, memetakan waktu operasional dengan aktivitas transaksi tertinggi, serta memperkirakan kebutuhan persediaan produk prioritas.
+Di [Brew Radar](https://brew-radar-k13.pages.dev/), pilih **Maven Roasters · Demo** untuk menjelajahi data historis kami. Pilih cabang, buka salah satu dari empat analitik, lalu coba ubah kapasitas dan cadangan di **Rencana stok**.
 
----
+Untuk memakai data sendiri, pilih **Pakai data sendiri → Buat proyek → Impor ke proyek ini**. Pilih mata uang proyek, lalu gunakan [template CSV](data/template/template.csv) atau mulai dari [contoh yang telah diuji](data/template/contoh.csv). Dashboard web bisa digunakan tanpa Node.js atau akun GitHub.
 
-## 1. Background
+Kami memproses transaksi proyek pribadi dengan SQLite di browser dan menyimpannya di IndexedDB dalam profil browser yang sama. Berkas CSV pengguna tidak dikirim ke Cloudflare. Pakai profil browser terpisah jika memakai komputer bersama. Unduh cadangan CSV sebelum mengganti perangkat atau menghapus data situs. Delapan kolom wajib, aturan ID, harga, dan tanggal tersedia di [panduan CSV](PANDUAN-CSV.md).
 
-Operasional kedai kopi sering kali masih mengandalkan perkiraan atau kebiasaan dalam menentukan strategi penjualan dan pengelolaan operasional. Padahal, histori transaksi menyimpan informasi penting yang dapat dimanfaatkan untuk memahami perilaku pembelian pelanggan.
+## Pertanyaan kami
 
-Tanpa analisis data yang terstruktur, kedai kopi berpotensi menghadapi beberapa permasalahan, seperti:
+| Analitik | Pertanyaan yang kami jawab | Keluaran |
+|---|---|---|
+| **Deskriptif** | Berapa unit dan pendapatan menurut cabang, produk, serta waktu? | Ringkasan penjualan, produk terlaris, dan peta jam ramai |
+| **Diagnostik** | Produk dan slot waktu mana yang paling berkontribusi pada perubahan penjualan antarminggu? | Perbandingan kategori, slot waktu, dan hari teramati |
+| **Prediktif** | Berapa unit produk prioritas yang diperkirakan terjual setiap hari selama tujuh hari berikutnya? | Prediksi per produk serta MAE model dan baseline |
+| **Preskriptif** | Berapa unit yang sebaiknya disiapkan dengan kapasitas yang tersedia? | Simulasi unit, cadangan, dan dampak terhadap kelebihan serta kekurangan |
 
-•⁠  ⁠Kesulitan menentukan produk yang memiliki kontribusi terbesar terhadap penjualan dan pendapatan.
-•⁠  ⁠Pengelolaan stok dan tenaga kerja yang belum optimal berdasarkan pola jam ramai dan jam sepi.
-•⁠  ⁠Kurangnya pemahaman mengenai hubungan harga produk dengan volume pembelian.
-•⁠  ⁠Belum optimalnya pemanfaatan pola pembelian pelanggan untuk mengembangkan paket bundling.
+Kami menafsirkan perbedaan antarperiode sebagai petunjuk untuk diperiksa. Untuk prediksi, kami membandingkan rata-rata penjualan hari sejenis dengan baseline hari yang sama minggu sebelumnya pada periode uji kronologis. Saran stok kami beri label simulasi selama kapasitas aktual belum tersedia. Lihat [keputusan dan pertanyaan analitik](01-riset/keputusan-dan-pertanyaan.md).
 
-Melalui *brew-radar*, histori transaksi diolah menjadi informasi yang dapat mendukung pengambilan keputusan operasional dan strategi penjualan secara lebih terukur.
+## Sumber dan batas data
 
-## 2. Project Objectives
+Kami memakai [Coffee Shop Sales dari Kaggle](https://www.kaggle.com/datasets/keremkarayaz/coffee-shop-sales). Workbook mencakup 149.116 baris dan 11 kolom di tiga cabang New York dari 1 Januari sampai 30 Juni 2023. Kami menghitung pendapatan bruto sebagai `transaction_qty × unit_price`.
 
-Proyek ini memiliki tiga fokus analisis utama:
+Kami mendokumentasikan [asal-usul data](README_data.md), [inventaris sumber](01-riset/sumber-data.md), [rencana data](01-riset/rencana-data.md), dan [kamus kolom](kamus-data.md). Repo versi terbaru menyimpan sampel 100 baris. Workbook lengkap disimpan lokal. Di workbook, setiap ID transaksi unik, sehingga kami belum dapat mengukur pembelian beberapa produk dalam satu pesanan. Prediksi memakai unit terjual. Permintaan yang tidak tercatat saat stok habis tidak dapat kami ukur dari data ini.
 
-### 2.1 Menu Optimization
-Mengidentifikasi kategori dan produk berdasarkan kuantitas penjualan serta kontribusi pendapatan untuk mengetahui produk unggulan, produk pelengkap, dan produk dengan performa penjualan terendah.
+## Bukti per tahap
 
-### 2.2 Peak Hours Analysis
-Menganalisis distribusi transaksi berdasarkan waktu, tanggal, hari, dan lokasi cabang untuk mengidentifikasi periode dengan aktivitas transaksi tertinggi maupun terendah.
-
-### 2.3 Perencanaan persediaan
-
-Manajer menentukan jumlah unit produk prioritas yang perlu disiapkan per cabang untuk tujuh hari berikutnya. Analisis bundling menunggu sumber dengan ID pesanan yang menghubungkan beberapa produk.
-
-## 3. Research Questions
-
-1. **Deskriptif.** Berapa unit dan pendapatan menurut cabang, produk, dan waktu?
-2. **Diagnostik.** Produk dan slot waktu mana yang paling berkontribusi terhadap perubahan penjualan antarminggu?
-3. **Prediktif.** Berapa unit produk prioritas yang diperkirakan terjual setiap hari selama tujuh hari berikutnya?
-4. **Preskriptif.** Berapa unit yang sebaiknya disiapkan dengan kapasitas yang tersedia?
-
-Baca [keputusan dan pertanyaan analitik](01-riset/keputusan-dan-pertanyaan.md) untuk pemetaan bukti.
-
-## 4. Dataset
-
-Proyek ini menggunakan dataset *Coffee Shop Sales* yang bersumber dari Kaggle.
-
-| Informasi | Keterangan |
+| Tahap | Berkas yang kami siapkan |
 |---|---|
-| Dataset | Coffee Shop Sales |
-| Author | keremkarayaz |
-| Platform | Kaggle |
-| Jumlah data | 149.116 baris |
-| Jumlah atribut | 11 kolom |
-| Jenis data | Transaksi penjualan |
+| **P8 / TK1** | [Keputusan dan pertanyaan](01-riset/keputusan-dan-pertanyaan.md), [rencana data](01-riset/rencana-data.md), [verifikasi sumber](01-riset/sumber-data.md), [alasan pemilihan proyek](KENAPA-KAMI.md) |
+| **TK2** | [ERD dan skema SQLite](skema/erd.md), [laporan mutu](laporan-mutu-data.md), [lima query deskriptif dan tiga diagnostik](sql/), [hasil dan tafsiran](sql/tafsiran.md) |
+| **TK3** | [Evaluasi prediksi](model/hasil-evaluasi.md), [simulasi persediaan](preskriptif/rekomendasi.md), [audit angka](test/audit-angka.md) |
+| **Tugas Besar** | [Bukti pembaruan](log/pembaruan.md), [verifikasi produksi dan Colab](test/verifikasi-produksi-colab.md), [memo](memo-keputusan.pdf), [laporan](laporan.pdf), [slide](presentasi.pdf), [notebook verifikasi](notebook/verifikasi-colab.ipynb) |
 
-*Dataset Source:*  
-https://www.kaggle.com/datasets/keremkarayaz/coffee-shop-sales
-
-### Data Attributes
-
-Dataset terdiri dari 11 atribut utama:
-
-| Atribut | Deskripsi |
-|---|---|
-| transaction_id | Identitas transaksi |
-| transaction_date | Tanggal transaksi |
-| transaction_time | Waktu transaksi |
-| transaction_qty | Jumlah produk yang dibeli |
-| store_id | Identitas cabang |
-| store_location | Lokasi cabang |
-| product_id | Identitas produk |
-| unit_price | Harga satuan produk |
-| product_category | Kategori produk |
-| product_type | Jenis produk |
-| product_detail | Detail produk |
-
-### Revenue Calculation
-
-Perhitungan pendapatan produk menggunakan rumus:
-
-⁠ Revenue = transaction_qty × unit_price ⁠
-
-## 5. Analytical Methods
-
-Pendekatan analisis yang direncanakan dalam proyek ini meliputi:
-
-| Analytical Focus | Methods |
-|---|---|
-| Data Exploration | Exploratory Data Analysis (EDA) |
-| Menu Performance | Sales & Revenue Analysis |
-| Peak Hours | Temporal Analysis |
-| Price & Volume | Descriptive Statistics & Distribution Analysis |
-| Demand Forecast | Baseline musiman dan perbandingan MAE |
-| Stock Planning | Simulasi jumlah unit dengan batas kapasitas |
-
-Pemilihan metode akan disesuaikan dengan karakteristik dataset dan hasil eksplorasi data.
-
-## 6. Expected Outcomes
-
-Hasil yang diharapkan dari proyek brew-radar meliputi:
-
-•⁠  ⁠*Product Insights:* Identifikasi produk unggulan dan produk dengan performa penjualan rendah.
-•⁠  ⁠*Operational Insights:* Informasi pola jam ramai dan jam sepi untuk mendukung pengaturan operasional.
-•⁠  ⁠*Pricing Insights:* Pemahaman mengenai distribusi harga dan volume pembelian berdasarkan kategori produk.
-- **Saran persediaan.** Simulasi jumlah unit yang disiapkan per cabang.
-
-Hasil analisis diharapkan dapat menjadi dasar pertimbangan dalam menentukan strategi penjualan dan pengelolaan operasional kedai kopi.
-
-## 7. Repository Structure
-
-Repository disusun secara terstruktur untuk memisahkan administrasi, dokumentasi riset, dan pengelolaan data.
-
-⁠ text
-LDS-k13-brew-radar/
-│
-├── 00-admin/
-│   └── anggota.md
-│
-├── 01-riset/
-│   ├── keputusan-dan-pertanyaan.md
-│   ├── sumber-data.md
-│   └── kamus-data.md
-│
-├── data/
-│   └── sample/
-│       └── coffee-shop-sales-sampel.csv
-│
-├── .gitignore
-├── AGENTS.md
-├── HARNESS.md
-├── KENAPA-KAMI.md
-├── LOG-AI.md
-├── README.md
-└── SKILL-TERPASANG.md
- ⁠
-
-*Keterangan direktori:*
-
-| Direktori / File | Fungsi |
-|---|---|
-| ⁠ 00-admin/ ⁠ | Dokumentasi administrasi dan anggota kelompok |
-| ⁠ 01-riset/ ⁠ | Dokumentasi riset, sumber data, pertanyaan analitik, dan kamus data |
-| ⁠ data/sample/ ⁠ | Penyimpanan sampel dataset untuk kebutuhan pengembangan |
-| ⁠ AGENTS.md ⁠ | Panduan kerja agen dalam repository |
-| ⁠ HARNESS.md ⁠ | Dokumentasi lingkungan dan alur kerja proyek |
-| ⁠ KENAPA-KAMI.md ⁠ | Dokumentasi alasan dan dasar pemilihan proyek |
-| ⁠ LOG-AI.md ⁠ | Pencatatan penggunaan AI |
-| ⁠ SKILL-TERPASANG.md ⁠ | Dokumentasi skill yang digunakan |
-| ⁠ README.md ⁠ | Dokumentasi utama proyek |
-
-Lihat [kamus data](kamus-data.md) untuk definisi kolom.
-
-## 8. Data Governance
-
-Pengelolaan data dalam repository dilakukan dengan memperhatikan keamanan, transparansi, dan keteraturan dokumentasi.
-
-Ketentuan pengelolaan data:
-
-•⁠  ⁠Hanya menyimpan sampel dataset yang diperlukan di repository.
-•⁠  ⁠Mendokumentasikan struktur, tipe, dan definisi atribut dalam kamus data.
-•⁠  ⁠Menyimpan dataset mentah secara lokal dan tidak mengunggahnya ke repository.
-•⁠  ⁠Mengecualikan file ⁠ .env ⁠, kredensial, dan data sensitif melalui ⁠ .gitignore ⁠.
-•⁠  ⁠Menjaga konsistensi struktur dan penamaan file.
-•⁠  ⁠Mendokumentasikan perubahan serta kontribusi anggota kelompok.
-•⁠  ⁠Mencatat penggunaan AI secara transparan melalui ⁠ LOG-AI.md ⁠.
-
-## 9. Team & Collaboration
-
-Proyek *brew-radar* dikembangkan secara kolaboratif oleh anggota kelompok K13.
-
-Setiap anggota berkontribusi dalam proses riset, pengelolaan data, pengolahan dan analisis, dokumentasi, serta pengembangan hasil proyek.
-
-Pembagian tugas, tanggung jawab, dan kontribusi masing-masing anggota didokumentasikan dalam direktori ⁠ 00-admin/ ⁠.
-
-## 10. Project Roadmap
-
-Pengembangan proyek dilakukan secara bertahap melalui beberapa tahapan:
-
-| Tahap | Aktivitas |
-|---|---|
-| 01 | Project Setup & Research |
-| 02 | Dataset Understanding & Data Preparation |
-| 03 | Data Cleaning & Preprocessing |
-| 04 | Exploratory Data Analysis |
-| 05 | Analytical Modeling & Market Basket Analysis |
-| 06 | Visualization & Insight Development |
-| 07 | Business Recommendations & Final Documentation |
-
-*Current Status:* Project Setup & Research
-
-Proyek berada pada tahap persiapan repository, dokumentasi riset, dan pemahaman sumber data. Tahapan selanjutnya adalah pemeriksaan dataset, penyusunan kamus data, dan persiapan proses analisis.
+Release `final` sudah terbit. Kami mencatat verifikasi yang masih terbuka secara terpisah di [checklist](CHECKLIST.md), termasuk penerimaan replay historis dan uji oleh orang di luar kelompok. Lihat [pembagian peran kami](00-admin/anggota.md) serta [catatan penggunaan AI](LOG-AI.md).
 
 ## Jalankan dashboard lokal
 
-Install Node.js 24 atau lebih baru. Jalankan perintah berikut dari root repo.
+Kami menyediakan versi Node.js untuk memuat workbook dan menjalankan pembaruan berkala dari folder masuk. Pasang Node.js 24 atau lebih baru dan jalankan dari root repo. Pengguna Windows juga dapat menjalankan `BUKA-DASHBOARD.cmd`.
 
 ```powershell
 node dashboard/server.mjs
 ```
 
-Buka [dashboard lokal](http://127.0.0.1:3476). Buat proyek per dataset, pilih mata uang, lalu unggah CSV sesuai template atau isi satu transaksi. Impor identik dilewati. ID konflik atau baris rusak membatalkan seluruh batch dan menghasilkan catatan peringatan. Satu proyek menyimpan satu kedai atau sumber penjualan. Bila satu ID pesanan dipakai untuk banyak produk, ekspor ID baris yang unik untuk setiap produk. Mata uang memakai 2 digit desimal.
+Buka [dashboard lokal](http://127.0.0.1:3476). Buat proyek, pilih mata uang, lalu impor CSV atau masukkan transaksi. Impor ulang identik tidak menambah total. Baris invalid atau ID lama dengan isi berbeda membatalkan seluruh batch dan tercatat sebagai peringatan.
 
-Dashboard menyimpan transaksi dalam SQLite lokal. Gunakan satu instalasi terpisah per pengguna independen. Proyek terpisah aman dari tercampur dalam query, tetapi semua proyek pada instalasi lokal yang sama dapat dibuka oleh orang yang punya akses komputer tersebut. Jalankan aplikasi lokal untuk data pribadi atau cabang internal. Deployment multiakun membutuhkan autentikasi dan otorisasi tambahan.
-
-### Bangun database historis dari nol
+### Bangun database historis dari awal
 
 ```powershell
 New-Item -ItemType Directory -Force data/mentah
@@ -220,38 +61,17 @@ node etl/evidence.mjs data/mentah/brew-radar.sqlite 1 .
 node dashboard/server.mjs
 ```
 
-Angka 1 adalah ID proyek baru pada database kosong. Jika menggunakan database yang sudah ada, pakai ID hasil perintah create. Workbook lengkap diambil dari Kaggle dan tidak disertakan dalam unduhan kode. Sampel 100 baris berguna untuk menguji impor. Prediksi memerlukan sekurang-kurangnya 56 hari kalender per cabang dan cukup observasi.
+Gunakan ID yang dikembalikan oleh perintah `create`. Pada database kosong, proyek pertama mendapat ID 1. Prediksi memerlukan setidaknya 56 hari kalender per cabang dan observasi hari sejenis yang cukup.
 
-### Pembaruan terjadwal
+### Pembaruan terjadwal dan pengujian
 
-Taruh CSV baru di folder `data/masuk/<id-proyek>/`. Server mengecek folder tiap 15 menit selama berjalan. Tombol **Periksa folder masuk** atau `node etl/cli.mjs refresh` menjalankan pemindaian segera. Untuk server yang tidak selalu menyala, jadwalkan perintah CLI dari root repo menggunakan penjadwal komputer yang menyimpan database. Berkas yang sama terdeteksi dari hash dan tidak diproses ulang setelah berhasil. Hasil pemeriksaan dan evaluasi ulang disimpan di database.
+Letakkan CSV baru di `data/masuk/<id-proyek>/`. Server memindai folder setiap 15 menit selama berjalan. Pada halaman **Kelola data**, pilih **Periksa sekarang** untuk memindai segera. Untuk menjalankan pemindaian ketika browser ditutup, gunakan penjadwal di komputer yang menyimpan database dengan perintah `node etl/cli.mjs refresh` dari root repo.
 
 ```powershell
 node etl/cli.mjs export-log 1 data/mentah/log-impor.json
 node test/integration.mjs data/mentah/coffee.csv
-```
-
-Lihat [hasil query](sql/tafsiran.md), [uji model](model/hasil-evaluasi.md), [simulasi persediaan](preskriptif/rekomendasi.md), dan [checklist](CHECKLIST.md).
-
-## Peninjauan lewat URL HTTPS
-
-[Brew Radar di Cloudflare Pages](https://brew-radar-k13.pages.dev/) menyediakan demo Kaggle dan proyek untuk CSV sendiri. Pilih **Pakai data sendiri**, buat proyek, lalu impor CSV. SQLite di browser memproses berkas dan menyimpan proyek pada profil browser. Unduh cadangan CSV jika perlu memindahkan data ke perangkat lain. Untuk pemindaian folder dan penjadwalan unattended, gunakan aplikasi SQLite lokal.
-
-Lihat [panduan pengguna dan format delapan kolom](PANDUAN-CSV.md), [template](data/template/template.csv), dan [contoh teruji](data/template/contoh.csv).
-
-
-Versi lokal mendukung input dan impor. Jika dosen perlu mengakses melalui tautan, jalankan mode peninjauan pada host dengan reverse proxy HTTPS. Buat SQLite khusus demo dari workbook Kaggle pada instalasi terpisah. Gunakan salinan database demo tersebut di host peninjauan. Jangan gunakan database yang berisi transaksi pengguna nyata.
-
-Atur `BREW_REVIEW_ORIGIN=https://dashboard.domain-kelompok`, `BREW_REVIEW_PROJECT=1`, dan `BREW_DB` ke database demo. Server menampilkan satu proyek dan menolak perubahan dari web. Jadikan `127.0.0.1:3476` sebagai upstream reverse proxy dan teruskan host eksternal sesuai origin. Jika server berada dalam jaringan container privat, opsi `BREW_BIND=0.0.0.0` tersedia khusus mode peninjauan. Sediakan akses database baca pada akun proses. Lihat [langkah persiapan publikasi](PENINJAUAN.md).
-
-## Ulangi empat pembaruan dengan data historis
-
-```powershell
+node test/browser-sqlite.mjs data/mentah/coffee.csv
 node etl/replay.mjs data/mentah/coffee.csv log/replay
 ```
 
-Skrip membangun database sementara dari 116.057 transaksi hingga 2 Juni 2023. Empat batch transaksi asli berikutnya dimasukkan melalui folder masuk yang sama dengan proses operasional. Setiap batch diuji ulang agar tidak menggandakan data. Hasilnya mencakup jumlah transaksi, MAE per produk-cabang, dan simulasi stok. Bukti ini ditandai sebagai replay historis karena dijalankan dalam satu sesi.
-
-### Notebook mandiri untuk verifikasi
-
-[Notebook verifikasi](notebook/verifikasi-colab.ipynb) memuat ringkasan agregat publik dan pemeriksaan angka TK2, TK3, serta empat batch historis. Seluruh sel lulus di Python lokal dan melalui Run all di Google Colab. Notebook tidak memerlukan workbook atau ZIP tambahan. [Bukti verifikasi produksi dan Colab](test/verifikasi-produksi-colab.md).
+Kami mengulang empat batch mingguan transaksi asli dari Kaggle dalam satu sesi pengujian. Sistem memasukkan 33.059 transaksi dan menghasilkan 36 evaluasi ulang. Bukti tersebut kami catat sebagai replay historis. Notebook verifikasi sudah lulus **Run all** di Google Colab dan bisa dijalankan tanpa workbook tambahan. [Bukti pengujian](test/verifikasi-produksi-colab.md) · [Cara membangun versi Cloudflare](PENINJAUAN.md)

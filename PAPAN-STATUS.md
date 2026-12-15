@@ -1,32 +1,14 @@
 # Papan Status Brew Radar
 
-Draf disiapkan dengan Codex. Tinjauan kelompok masih diperlukan.
+Kami memakai papan ini untuk menautkan bukti tiap tahap dan mencatat pemeriksaan yang masih perlu ditutup. Bantuan AI kami catat di [LOG-AI.md](LOG-AI.md).
 
-| Tahap | Hasil yang diperiksa sebelum release | Tag |
+| Tahap | Bukti yang kami siapkan | Status tag saat audit |
 |---|---|---|
-| TK1 | Keputusan dan empat pertanyaan, sumber terverifikasi, sampel, kamus data, dan dokumentasi AI | tugas-1 |
-| TK2 | ERD, ETL, laporan mutu data, lima query deskriptif dan tiga query diagnostik | tugas-2 |
-| TK3 | Evaluasi prediksi, rekomendasi dengan batas terukur, dan dashboard awal | tugas-3 |
-| Tugas Besar | Satu dashboard empat analitik, pembaruan data terjadwal, evaluasi ulang, memo dan dokumentasi | final |
+| TK1 | [Keputusan](01-riset/keputusan-dan-pertanyaan.md), [sumber](01-riset/sumber-data.md), [kamus](kamus-data.md), dan [alasan pemilihan](KENAPA-KAMI.md) | `tugas-1` belum ditemukan |
+| TK2 | [Skema](skema/erd.md), [mutu](laporan-mutu-data.md), dan [hasil delapan query](sql/tafsiran.md) | `tugas-2` belum ditemukan |
+| TK3 | [Evaluasi prediksi](model/hasil-evaluasi.md), [simulasi](preskriptif/rekomendasi.md), dan [dashboard](https://brew-radar-k13.pages.dev/) | `tugas-3` belum ditemukan |
+| Tugas Besar | [Pembaruan](log/pembaruan.md), [pengujian dan Colab](test/verifikasi-produksi-colab.md), [memo](memo-keputusan.pdf), [laporan](laporan.pdf), dan [slide](presentasi.pdf) | [`final` terbit](https://github.com/rikafbb/LDS-k13-brew-radar/releases/tag/final) |
 
-Status TK1: draf keputusan dan kamus data tersedia untuk review. Sumber tambahan dan kelengkapan Paket Dasar masih perlu diverifikasi. Tautkan release ke README setelah tag diterbitkan.
+Dashboard web kami menampilkan demo Kaggle dan memproses CSV pengguna langsung di browser. Versi lokal mendukung pemindaian folder masukan terjadwal.
 
-## Pemeriksaan TK1
-
-- Keputusan mingguan dan empat pertanyaan tersedia.
-- Dataset utama Kaggle, dua sumber konteks, kamus, dan sampel tersedia.
-- Pembanding berdasarkan dokumentasi Square dan Excel tersedia. Uji langsung Square belum dilakukan.
-- Peninjauan anggota dan status undangan pemantau masih perlu dikonfirmasi oleh tim.
-
-## Implementasi dan pengujian
-
-Dashboard lokal, query, evaluasi model, simulasi persediaan, dan bukti pengujian pembaruan tersedia. Status pengumpulan per tahap ada di [checklist](CHECKLIST.md). Data baru dari penggunaan operasional, konfirmasi pemantau, dan review pihak lain masih terbuka.
-
-
-## Dashboard peninjauan
-
-[Demo Brew Radar di Cloudflare Pages](https://brew-radar-k13.pages.dev/) sudah tayang dan diuji. Dashboard menampilkan empat analitik dengan data demo Kaggle dan menerima CSV pada proyek pribadi di browser. Aplikasi lokal tetap mendukung pembaruan terjadwal.
-
-Lihat [hasil uji Cloudflare](test/verifikasi-cloudflare.md) dan [serah terima Tugas Besar](00-admin/serah-terima-tugas-besar.md). Penerimaan replay, uji pihak luar, dan pengumpulan release tetap perlu dicatat.
-
-[Impor CSV produksi dan Run all di Colab lulus](test/verifikasi-produksi-colab.md). Draf release diperbarui. Penerimaan replay dan pemeriksaan eksternal masih terbuka.
+Kami masih perlu mencatat verifikasi pemantau, keputusan dosen tentang replay historis, uji README oleh orang di luar kelompok, dan status tag titik cek yang diminta kelas. Lihat [checklist](CHECKLIST.md) dan [serah terima](00-admin/serah-terima-tugas-besar.md).

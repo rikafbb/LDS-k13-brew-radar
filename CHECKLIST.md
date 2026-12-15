@@ -1,6 +1,6 @@
 # Checklist Brew Radar
 
-Pemeriksaan 15 Desember 2026. [P8](https://atlas.stdsquare.com/tambahan/lab-sains-data/p8/#1) · [TK1](https://atlas.stdsquare.com/tambahan/lab-sains-data/tk1/) · [TK2](https://atlas.stdsquare.com/tambahan/lab-sains-data/tk2/) · [TK3](https://atlas.stdsquare.com/tambahan/lab-sains-data/tk3/) · [Tugas Besar](https://atlas.stdsquare.com/tambahan/lab-sains-data/tb/)
+Kami mencatat status per 15 Desember 2026. [P8](https://atlas.stdsquare.com/tambahan/lab-sains-data/p8/#1) · [TK1](https://atlas.stdsquare.com/tambahan/lab-sains-data/tk1/) · [TK2](https://atlas.stdsquare.com/tambahan/lab-sains-data/tk2/) · [TK3](https://atlas.stdsquare.com/tambahan/lab-sains-data/tk3/) · [Tugas Besar](https://atlas.stdsquare.com/tambahan/lab-sains-data/tb/)
 
 ## P8 dan TK1
 
@@ -42,8 +42,8 @@ Pemeriksaan 15 Desember 2026. [P8](https://atlas.stdsquare.com/tambahan/lab-sain
 - [x] Uji proyek pribadi mencakup isolasi proyek, penyimpanan setelah reload, validasi, dan kesamaan hasil SQLite browser dengan Node. Tampilan desktop dan ponsel diuji. Empat analitik memiliki navigasi tersendiri dan opsi impor berada di Kelola data.
 - [x] Mode peninjauan baca-saja dari satu database demo diuji. Server membatasi proyek dan menolak unggahan pada mode ini.
 - [x] [Dashboard HTTPS Cloudflare Pages](https://brew-radar-k13.pages.dev/) tayang dan diuji. Demo Kaggle memakai snapshot historis. Proyek pribadi mendukung impor dan penyimpanan SQLite pada profil browser. Penjadwalan unattended berjalan melalui aplikasi SQLite lokal.
-- [ ] Lengkapi evaluasi akhir dan memo setelah beberapa minggu, lalu terbitkan tag titik cek dan release final sesuai jadwal dosen.
+- [x] Release `final` sudah terbit di GitHub. [Lihat release](https://github.com/rikafbb/LDS-k13-brew-radar/releases/tag/final).
 
 ## Status pengumpulan di GitHub
 
-Audit API menemukan satu draf final dan tidak menemukan release yang telah diterbitkan atau tag tahap. Cloudflare dapat dibuka pada HTTPS. Akses pemantau, penerimaan replay oleh dosen, dan review pihak luar belum terbukti melalui audit teknis.
+Kami memeriksa bahwa GitHub menampilkan release final yang sudah terbit. Tag tugas-1 sampai tugas-3 dan tb-m1 sampai tb-m3 belum ditemukan saat audit. Kami masih perlu mencatat konfirmasi akses pemantau, penerimaan replay oleh dosen, dan uji README oleh pihak luar.

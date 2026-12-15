@@ -1,5 +1,7 @@
 # Log penggunaan AI
 
+Kami memakai Codex untuk membantu implementasi, pengujian, dan penulisan. Kami mencatat bantuan dan batas verifikasi di bawah. Pemeriksaan yang kami lakukan sebagai anggota kelompok dicatat terpisah ketika ada buktinya.
+
 | Alat | Pekerjaan | Verifikasi | Status |
 |---|---|---|---|
 | Codex | Membaca panduan Atlas dan repo, menyusun draf keputusan dan empat pertanyaan, memeriksa workbook | Codex mencocokkan revisi dengan tugas dan memeriksa ukuran worksheet serta hash SHA-256 | Draf menunggu tinjauan kelompok |

@@ -1,6 +1,6 @@
 # Bukti pengujian pembaruan
 
-Pada 15 Desember 2026, integrasi diuji dengan 149.116 transaksi historis di proyek utama. Pengujian otomatis menggunakan database sementara terpisah.
+Pada 15 Desember 2026, kami menguji integrasi dengan 149.116 transaksi historis menggunakan pengujian otomatis dan bantuan Codex. Kami menjalankan uji dalam database sementara yang terpisah.
 
 | Uji | Bukti |
 |---|---|
@@ -10,7 +10,7 @@ Pada 15 Desember 2026, integrasi diuji dengan 149.116 transaksi historis di proy
 | Pemindaian terjadwal | CSV pada proyek kedua masuk otomatis saat timer pengujian berjalan. |
 | Evaluasi ulang | MAE disimpan setelah penambahan transaksi. Tanggal awal horizon berpindah mengikuti tanggal terakhir per cabang. |
 
-Ini adalah pengujian lokal dengan transaksi uji. Tidak ada log operasional empat minggu. Catatan produksi dapat diekspor dengan perintah export-log pada README.
+Kami memakai transaksi uji untuk pengujian lokal. Penggunaan operasional selama empat minggu belum tercatat. Catatan produksi dapat diekspor dengan perintah export-log pada README.
 
 ## Replay empat batch mingguan
 
@@ -27,4 +27,4 @@ Masing-masing batch menghasilkan sembilan evaluasi produk-cabang. Angka MAE pada
 - [Evaluasi ulang 36 kombinasi produk-cabang dan batch](replay/evaluasi-ulang.csv)
 - [Simulasi stok saat data bertambah](replay/simulasi-stok.csv)
 
-Tanggal di tabel adalah tanggal transaksi historis. Replay membuktikan pipeline bisa memperbarui keluaran pada empat penambahan data nyata secara berurutan. Pengujian ini tidak merepresentasikan empat minggu operasi dashboard.
+Tanggal di tabel adalah tanggal transaksi historis. Replay membuktikan pipeline bisa memperbarui keluaran pada empat penambahan data nyata secara berurutan. Kami mencatat pengujian ini sebagai empat batch historis dalam satu sesi.

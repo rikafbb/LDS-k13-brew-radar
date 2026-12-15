@@ -1,6 +1,6 @@
 # Panduan CSV Brew Radar
 
-[Buka Brew Radar](https://brew-radar-k13.pages.dev/). Pilih proyek **Maven Roasters · Demo** untuk mencoba data Kaggle. Untuk CSV sendiri, pilih **Pakai data sendiri → Buat proyek → Impor ke proyek ini**. Tentukan mata uang saat membuat proyek. Menjalankan dashboard web tidak memerlukan Node.js atau akun GitHub.
+Kami menyediakan [Brew Radar](https://brew-radar-k13.pages.dev/) dengan dua alur. Pilih **Maven Roasters · Demo** untuk mencoba data Kaggle. Untuk CSV sendiri, pilih **Pakai data sendiri → Buat proyek → Impor ke proyek ini**. Tentukan mata uang saat membuat proyek. Menjalankan dashboard web tidak memerlukan Node.js atau akun GitHub.
 
 - [Template CSV](data/template/template.csv)
 - [Contoh CSV yang diuji](data/template/contoh.csv)
@@ -20,7 +20,7 @@ Gunakan CSV UTF-8 dengan pemisah koma dan ukuran maksimal 40 MB per file. Gunaka
 
 ### Data dan cadangan
 
-Proyek lokal dihitung oleh SQLite WebAssembly di perangkat lalu disimpan di IndexedDB. Cloudflare mengirim aset aplikasi dan ringkasan demo. CSV, transaksi, dan analitik proyek pribadi tidak diunggah ke Cloudflare. Setiap profil browser mempunyai tempat penyimpanan sendiri. Jika beberapa orang memakai profil browser yang sama, mereka dapat melihat proyek yang disimpan pada profil itu. Gunakan profil terpisah di komputer bersama.
+Kami memproses proyek pribadi dengan SQLite WebAssembly di perangkat dan menyimpannya di IndexedDB. Cloudflare mengirim aset aplikasi dan ringkasan demo. CSV, transaksi, dan analitik proyek pribadi tidak diunggah ke Cloudflare. Setiap profil browser mempunyai tempat penyimpanan sendiri. Jika beberapa orang memakai profil browser yang sama, mereka dapat melihat proyek yang disimpan pada profil itu. Gunakan profil terpisah di komputer bersama.
 
 Gunakan **Unduh cadangan CSV** untuk menyalin satu proyek ke perangkat lain. Buat proyek baru dengan mata uang yang sama, lalu impor file cadangan. Menghapus data situs atau mengakhiri sesi privat dapat menghapus proyek lokal. Cadangan menyimpan transaksi. Riwayat impor serta pengaturan simulasi tidak ikut tersalin.
 

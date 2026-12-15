@@ -2,7 +2,7 @@
 
 ## Cloudflare Pages
 
-Pada 15 Desember 2026, Codex membuka versi produksi [Brew Radar](https://brew-radar-k13.pages.dev/) dan memeriksa tampilan glassy serta demo Lower Manhattan dengan 71.742 unit. Impor browser memakai file contoh yang tersedia di repo.
+Pada 15 Desember 2026, kami memakai bantuan Codex untuk memeriksa [Brew Radar di produksi](https://brew-radar-k13.pages.dev/), termasuk tampilan glassy dan angka demo Lower Manhattan sebesar 71.742 unit. Impor browser memakai file contoh yang tersedia di repo.
 
 | Pemeriksaan | Hasil |
 |---|---|
@@ -13,7 +13,7 @@ Pada 15 Desember 2026, Codex membuka versi produksi [Brew Radar](https://brew-ra
 
 ## Google Colab
 
-Codex membuka [notebook mandiri](../notebook/verifikasi-colab.ipynb), menyambungkan runtime Python 3, dan memilih Run all pada 15 Desember 2026. Keluaran yang terlihat:
+Dengan bantuan Codex, kami menjalankan Run all pada [notebook mandiri](../notebook/verifikasi-colab.ipynb) di runtime Python 3 Colab pada 15 Desember 2026. Keluaran yang kami catat adalah sebagai berikut.
 
 ```text
 Lower Manhattan: [47782, 71742, '230057.25']

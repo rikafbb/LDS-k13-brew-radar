@@ -1,6 +1,6 @@
 # Rencana data Brew Radar
 
-**Pengguna dan keputusan** — Setiap minggu, manajer cabang menentukan jumlah unit produk prioritas yang perlu disiapkan untuk tujuh hari berikutnya.
+Kami fokus pada keputusan mingguan manajer cabang tentang jumlah unit produk prioritas yang perlu disiapkan untuk tujuh hari berikutnya.
 
 | Analitik | Bukti |
 |---|---|
@@ -9,7 +9,7 @@
 | Prediktif | Prediksi unit terjual per hari untuk produk prioritas dengan MAE terhadap baseline musiman. Pisahkan evaluasi menurut waktu. |
 | Preskriptif | Usulan jumlah unit per produk dan per hari sesuai kapasitas. Nyatakan kapasitas sebagai asumsi simulasi sampai tersedia data operasional. |
 
-Coffee Shop Sales digunakan sebagai data transaksi utama. Cuaca NYC dan jadwal hari libur membantu membentuk variabel konteks. Gabungkan menurut tanggal lokal. Audit duplikasi, tipe, kelengkapan, cakupan, dan nilai yang tidak wajar sebelum membuat agregat. Pisahkan unit terjual dari permintaan yang tidak tercatat saat stok habis. Ringkas hasil dalam satu dashboard yang membaca database yang sama.
+Kami menggunakan Coffee Shop Sales sebagai sumber transaksi utama. Cuaca New York dan hari libur dapat kami sesuaikan dengan tanggal lokal untuk memberi konteks. Sebelum membuat agregat, kami memeriksa duplikasi, tipe, kelengkapan, cakupan, dan nilai yang tidak wajar. Kami membedakan unit terjual dari permintaan yang tidak tercatat saat stok habis dan menampilkan hasilnya dalam satu dashboard.
 
 ## Pilihan, angka pembeda, dan ambang
 

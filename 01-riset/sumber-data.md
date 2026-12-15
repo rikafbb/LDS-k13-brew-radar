@@ -1,6 +1,6 @@
 # Inventaris dan verifikasi sumber
 
-Diperiksa pada 15 Desember 2026. Dataset utama tetap Coffee Shop Sales. Sumber konteks digabung menurut tanggal lokal New York jika diperlukan pada tahap analisis.
+Kami mencatat verifikasi sumber per 15 Desember 2026. Kami memilih Coffee Shop Sales sebagai dataset utama. Untuk analisis konteks, kami dapat menyelaraskan cuaca dan hari libur menurut tanggal lokal New York.
 
 | Sumber dan penerbit | Cara akses dan bukti | Lisensi atau akses | Volume dan pembaruan | Data pribadi dan keputusan |
 |---|---|---|---|---|
@@ -10,4 +10,4 @@ Diperiksa pada 15 Desember 2026. Dataset utama tetap Coffee Shop Sales. Sumber k
 | [Central Park Daily Summaries](https://www.ncei.noaa.gov/cdo-web/datasets/GHCND/stations/GHCND%3AUSW00094728/detail), NOAA NCEI | Halaman stasiun dibuka dan periode 2023 tercakup. Data dapat diunduh dari Climate Data Online. | Akses publik. Jika dipakai, ikuti dokumentasi serta atribusi NOAA. | Maksimal 181 hari dalam jendela observasi. Kelengkapan setiap variabel belum diuji. | Tanpa data pribadi. Cadangan untuk Open-Meteo. |
 | [MTA Subway Hourly Ridership 2020–2024](https://data.ny.gov/Transportation/MTA-Subway-Hourly-Ridership-2020-2024/wujg-7c2s), MTA dan NY Open Data | Katalog dibuka. Tersedia per jam, kompleks stasiun, dan jenis tarif. | Portal terbuka. Syarat redistribusi belum diperiksa karena data tidak digunakan. | Arsip statis. Jumlah baris pada cakupan cabang belum dihitung. | Angka penumpang agregat. Tidak dipilih karena alamat cabang dan kecocokan stasiun belum terbukti. |
 
-Tiga sumber dipilih. Dua sumber lain ditelaah sebagai cadangan atau dikeluarkan dari cakupan. Tidak ditemukan tautan fiktif di antara lima usulan ini. Cuaca dan kalender tidak menambah transaksi baru. Pembaruan penjualan untuk Tugas Besar masih membutuhkan masukan baru yang sah.
+Kami memilih tiga sumber dan mencatat dua kandidat lainnya. Kelima tautan dapat dibuka. Cuaca dan kalender memberi konteks. Untuk menambah histori penjualan, kami tetap membutuhkan transaksi baru yang boleh digunakan.

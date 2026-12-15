@@ -1,6 +1,6 @@
 # Kamus data Coffee Shop Sales
 
-Draf disiapkan dengan Codex. Tinjauan anggota masih diperlukan. Workbook memuat 149.116 baris dari tiga cabang.
+Kami menyusun kamus untuk 11 kolom workbook yang berisi 149.116 baris dari tiga cabang. Bantuan Codex dicatat di [Log AI](LOG-AI.md). Validasi oleh anggota masih perlu dicatat.
 
 | Kolom | Tipe | Arti |
 |---|---|---|
@@ -16,4 +16,4 @@ Draf disiapkan dengan Codex. Tinjauan anggota masih diperlukan. Workbook memuat 
 | product_type | Teks | Jenis produk |
 | product_detail | Teks | Varian produk |
 
-Pendapatan bruto dihitung dengan mengalikan jumlah unit dan harga satuan. Semua ID transaksi di workbook unik, sehingga data ini belum bisa menghubungkan beberapa produk dalam satu pesanan. Workbook yang ada di folder sampel saat audit adalah file lengkap.
+Kami menghitung pendapatan bruto dengan mengalikan jumlah unit dan harga satuan. Semua ID transaksi di workbook unik, sehingga data ini belum bisa menghubungkan beberapa produk dalam satu pesanan. Pada audit awal, folder sampel berisi workbook lengkap. Kami sudah menggantinya dengan sampel 100 baris pada versi terbaru repo.
