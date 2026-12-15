@@ -254,4 +254,4 @@ Skrip membangun database sementara dari 116.057 transaksi hingga 2 Juni 2023. Em
 
 ### Notebook mandiri untuk verifikasi
 
-[Notebook verifikasi](notebook/verifikasi-colab.ipynb) memuat ringkasan agregat publik dan pemeriksaan angka TK2, TK3, serta empat batch historis. Seluruh sel lulus di Python lokal. Untuk verifikasi Colab, buka file notebook ini dan jalankan semua sel. Notebook tidak memerlukan workbook atau ZIP tambahan.
+[Notebook verifikasi](notebook/verifikasi-colab.ipynb) memuat ringkasan agregat publik dan pemeriksaan angka TK2, TK3, serta empat batch historis. Seluruh sel lulus di Python lokal dan melalui Run all di Google Colab. Notebook tidak memerlukan workbook atau ZIP tambahan. [Bukti verifikasi produksi dan Colab](test/verifikasi-produksi-colab.md).

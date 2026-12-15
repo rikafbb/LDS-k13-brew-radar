@@ -9,3 +9,4 @@
 | Codex | Membangun ulang data tahap demi tahap dan mengulang empat batch historis Juni 2023 | Total, deduplikasi, dan periode diverifikasi dengan assertion. Riwayat pemakaian langsung belum diklaim. | Bukti dan notebook disiapkan |
 | Codex | Audit GitHub, Cloudflare, workbook, dan MAE secara independen | Hitung ulang XML workbook dengan Python. D4 dan MAE cocok. Notebook mandiri lulus lokal. | Colab belum terverifikasi dan pemeriksaan manusia masih terbuka. |
 | Codex | Mengembangkan impor CSV, SQLite browser, pemisahan proyek, dan tampilan glassy | SQLite browser dibandingkan dengan Node pada 149.116 baris. Proyek terpisah dan reload diperiksa di Chrome lokal. | Fitur web dan dokumentasi disiapkan |
+| Codex | Menerbitkan impor browser melalui Cloudflare dan menjalankan notebook di Colab | File CSV contoh diimpor di produksi. Data bertahan setelah reload dan tidak muncul di browser terpisah. Keluaran Colab diperiksa. | Bukti produksi dan Colab tersedia |

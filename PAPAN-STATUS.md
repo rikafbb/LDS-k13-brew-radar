@@ -25,6 +25,8 @@ Dashboard lokal, query, evaluasi model, simulasi persediaan, dan bukti pengujian
 
 ## Dashboard peninjauan
 
-[Demo Brew Radar di Cloudflare Pages](https://brew-radar-k13.pages.dev/) sudah tayang dan diuji. Versi ini menampilkan empat analitik dan simulasi stok dari ringkasan database historis Kaggle. Entri dan impor transaksi tetap di aplikasi lokal.
+[Demo Brew Radar di Cloudflare Pages](https://brew-radar-k13.pages.dev/) sudah tayang dan diuji. Dashboard menampilkan empat analitik dengan data demo Kaggle dan menerima CSV pada proyek pribadi di browser. Aplikasi lokal tetap mendukung pembaruan terjadwal.
 
 Lihat [hasil uji Cloudflare](test/verifikasi-cloudflare.md) dan [serah terima Tugas Besar](00-admin/serah-terima-tugas-besar.md). Penerimaan replay, uji pihak luar, dan pengumpulan release tetap perlu dicatat.
+
+[Impor CSV produksi dan Run all di Colab lulus](test/verifikasi-produksi-colab.md). Draf release diperbarui. Penerimaan replay dan pemeriksaan eksternal masih terbuka.
