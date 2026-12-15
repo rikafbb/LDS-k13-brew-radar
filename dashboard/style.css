@@ -1,0 +1,12 @@
+:root{font-family:system-ui,sans-serif;color:#272c26;background:#f5f3e9;line-height:1.5}
+*{box-sizing:border-box}body{margin:0}main{max-width:1180px;margin:auto;padding:clamp(16px,4vw,46px)}
+.masthead{display:flex;justify-content:space-between;align-items:end;gap:18px;border-bottom:2px solid #25483c;padding-bottom:20px;margin-bottom:24px}
+h1,h2{font-family:Georgia,serif;letter-spacing:-.03em;line-height:1.1}h1{font-size:clamp(3rem,9vw,6rem);margin:0;color:#203f35}h2{font-size:clamp(1.6rem,4vw,2.6rem);margin:0 0 .5em}
+.eyebrow{color:#75523b;font-weight:700;letter-spacing:.08em;margin-bottom:.55rem}
+a{color:#20493b;font-weight:700}.controls,section.panel{background:#fffef9;padding:clamp(15px,3vw,26px);border:1px solid #d8d8ca;border-radius:16px;margin-bottom:16px}.controls>label{display:inline-grid;margin:0 10px 10px 0}
+details{margin-top:10px}summary{cursor:pointer;font-weight:650;color:#25483c}form,.settings{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:12px 0}label{display:grid;gap:4px;font-size:.9rem;font-weight:600}
+input,select,button{min-height:40px;border:1px solid #9da79a;border-radius:8px;padding:8px 10px;background:#fff;font:inherit;color:inherit;max-width:100%}button{background:#25483c;color:white;border-color:#25483c;cursor:pointer}button:disabled{opacity:.55}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}.card{padding:14px;background:#edf1e5;border-radius:10px}.card strong{display:block;font-size:1.35rem}
+.scroll{overflow:auto}table{border-collapse:collapse;width:100%;margin:8px 0 14px;text-align:left}th,td{padding:8px 10px;border-bottom:1px solid #e1e3d8}th{color:#25483c;white-space:nowrap}caption{text-align:left;font-weight:700}small,.muted{color:#4f6259}
+.bar{display:grid;grid-template-columns:minmax(4.5rem,1fr) 4fr auto;gap:12px;align-items:center;margin:.3rem 0}.bar meter{width:100%;height:1.2rem}#status{font-weight:650;margin-bottom:0}.bad{color:#a42f24}h3{margin:1.15rem 0 .5rem}
+@media(max-width:640px){.masthead{display:block}.masthead a{display:inline-block;margin-top:8px}.controls>label{display:grid}}

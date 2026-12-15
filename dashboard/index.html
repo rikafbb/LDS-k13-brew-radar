@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brew Radar · Dasbor penjualan</title>
+<link rel="stylesheet" href="/style.css"><script type="module" src="/app.mjs"></script>
+</head>
+<body><main>
+<header class="masthead"><div><p class="eyebrow">Analitik kedai kopi</p><h1>Brew Radar</h1><p>Rencanakan persediaan dari histori transaksi.</p></div><a href="/template.csv" download>Unduh template CSV</a></header>
+<section class="controls" aria-label="Pengaturan data">
+<label>Proyek <select id="project"></select></label>
+<label>Cabang <select id="branch"></select></label>
+<button id="refresh" type="button">Periksa folder masuk</button>
+<details><summary>Buat proyek untuk data sendiri</summary><form id="create"><label>Nama proyek <input name="name" required maxlength="80"></label><label>Mata uang <input name="currency" required minlength="3" maxlength="3" value="IDR"></label><button>Buat proyek</button></form></details>
+<details><summary>Impor transaksi CSV</summary><form id="upload"><label>Berkas CSV <input name="csv" type="file" accept=".csv,text/csv" required></label><button>Impor ke proyek ini</button></form><p id="inbox"></p></details>
+<details><summary>Tambah satu transaksi</summary><form id="manual"><label>ID transaksi <input name="transaction_id" required maxlength="160"></label><label>Tanggal <input type="date" name="transaction_date" required></label><label>Waktu <input type="time" name="transaction_time" required></label><label>Unit <input type="number" name="transaction_qty" min="1" max="1000000" required></label><label>Cabang <input name="store_location" required maxlength="160"></label><label>Produk <input name="product_detail" required maxlength="160"></label><label>Kategori <input name="product_category" required maxlength="160"></label><label>Harga satuan <input type="number" name="unit_price" min="0" step="0.01" required></label><button>Simpan transaksi</button></form></details>
+<p id="status" role="status" aria-live="polite"></p>
+</section>
+<div id="result"></div>
+</main></body></html>

@@ -26,3 +26,9 @@ Draf disiapkan dengan Codex. Tinjauan anggota dan uji produk secara langsung mas
 
 - [Square for Retail](https://squareup.com/help/us/en/article/8652-troubleshoot-sell-through-reports) mendokumentasikan rasio produk terjual, kecepatan penjualan, dan prediksi stok. Ini relevan saat kedai sudah memakai Square dan rutin mencatat persediaan. Penilaian berdasarkan dokumentasi resmi. Akses akun berbayar dan pengujian langsung belum dilakukan.
 - [Dashboard Excel dengan PivotTable dan PivotChart](https://support.microsoft.com/en-us/excel/create-and-share-a-dashboard-with-excel-and-microsoft-groups) memberi cara untuk meringkas data serta membuat grafik yang bisa difilter. Ini cocok untuk eksplorasi cepat. Evaluasi prediksi dan pengujian rekomendasi membutuhkan proses tambahan. Penilaian berdasarkan panduan resmi.
+
+## Pembaruan TK2 dan TK3
+
+SQLite memungkinkan database dibangun ulang dari workbook lokal dan query dipakai ulang pada dashboard. Hasil audit memuat 149.116 baris valid. Bukti query dan interpretasi ada di sql/hasil dan sql/tafsiran.md. Dengan data kecil dan satu cabang, PivotTable tetap bisa cukup cepat untuk eksplorasi.
+
+Model sederhana membandingkan rata-rata hari sejenis dengan baseline satu minggu. Pada holdout historis, MAE sembilan produk-cabang dilaporkan per kombinasi. Kapasitas dalam rekaman simulasi harus diganti dengan batas nyata sebelum rekomendasi dipakai untuk operasi. Tidak ada biaya server untuk menjalankan prototipe pada komputer dengan Node.js dan ruang penyimpanan sendiri. Deployment bersama dan kebutuhan dukungan belum diberi harga. Evaluasi biaya ini dibuat 15 Desember 2026. Keputusan final masih perlu bukti operasional beberapa minggu.

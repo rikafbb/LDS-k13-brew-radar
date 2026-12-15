@@ -196,3 +196,39 @@ Pengembangan proyek dilakukan secara bertahap melalui beberapa tahapan:
 *Current Status:* Project Setup & Research
 
 Proyek berada pada tahap persiapan repository, dokumentasi riset, dan pemahaman sumber data. Tahapan selanjutnya adalah pemeriksaan dataset, penyusunan kamus data, dan persiapan proses analisis.
+
+## Jalankan dashboard lokal
+
+Install Node.js 24 atau lebih baru. Jalankan perintah berikut dari root repo.
+
+```powershell
+node dashboard/server.mjs
+```
+
+Buka [dashboard lokal](http://127.0.0.1:3476). Buat proyek per dataset, pilih mata uang, lalu unggah CSV sesuai template atau isi satu transaksi. Impor identik dilewati. ID konflik atau baris rusak membatalkan seluruh batch dan menghasilkan catatan peringatan. Satu proyek menyimpan satu kedai atau sumber penjualan. Bila satu ID pesanan dipakai untuk banyak produk, ekspor ID baris yang unik untuk setiap produk. Mata uang memakai 2 digit desimal.
+
+Dashboard menyimpan transaksi dalam SQLite lokal. Gunakan satu instalasi terpisah per pengguna independen. Proyek terpisah aman dari tercampur dalam query, tetapi semua proyek pada instalasi lokal yang sama dapat dibuka oleh orang yang punya akses komputer tersebut. Jalankan aplikasi lokal untuk data pribadi atau cabang internal. Deployment multiakun membutuhkan autentikasi dan otorisasi tambahan.
+
+### Bangun database historis dari nol
+
+```powershell
+New-Item -ItemType Directory -Force data/mentah
+./etl/ekspor-xlsx.ps1 -Workbook "C:/lokasi/Coffee Shop Sales.xlsx" -OutputCsv "data/mentah/coffee.csv"
+node etl/cli.mjs create "Maven Roasters" USD
+node etl/cli.mjs import data/mentah/coffee.csv 1
+node etl/evidence.mjs data/mentah/brew-radar.sqlite 1 .
+node dashboard/server.mjs
+```
+
+Angka 1 adalah ID proyek baru pada database kosong. Jika menggunakan database yang sudah ada, pakai ID hasil perintah create. Workbook lengkap diambil dari Kaggle dan tidak disertakan dalam unduhan kode. Sampel 100 baris berguna untuk menguji impor. Prediksi memerlukan sekurang-kurangnya 56 hari kalender per cabang dan cukup observasi.
+
+### Pembaruan terjadwal
+
+Taruh CSV baru di folder `data/masuk/<id-proyek>/`. Server mengecek folder tiap 15 menit selama berjalan. Tombol **Periksa folder masuk** atau `node etl/cli.mjs refresh` menjalankan pemindaian segera. Untuk server yang tidak selalu menyala, jadwalkan perintah CLI dari root repo menggunakan penjadwal komputer yang menyimpan database. Berkas yang sama terdeteksi dari hash dan tidak diproses ulang setelah berhasil. Hasil pemeriksaan dan evaluasi ulang disimpan di database.
+
+```powershell
+node etl/cli.mjs export-log 1 data/mentah/log-impor.json
+node test/integration.mjs data/mentah/coffee.csv
+```
+
+Lihat [hasil query](sql/tafsiran.md), [uji model](model/hasil-evaluasi.md), [simulasi persediaan](preskriptif/rekomendasi.md), dan [checklist](CHECKLIST.md).

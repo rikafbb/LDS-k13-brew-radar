@@ -8,3 +8,4 @@ data/masuk/
 __pycache__/
 .venv/
 node_modules/
+data/sample/Coffee Shop Sales.xlsx

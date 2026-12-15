@@ -17,3 +17,7 @@ Status TK1: draf keputusan dan kamus data tersedia untuk review. Sumber tambahan
 - Dataset utama Kaggle, dua sumber konteks, kamus, dan sampel tersedia.
 - Pembanding berdasarkan dokumentasi Square dan Excel tersedia. Uji langsung Square belum dilakukan.
 - Peninjauan anggota dan status undangan pemantau masih perlu dikonfirmasi oleh tim.
+
+## Implementasi dan pengujian
+
+Dashboard lokal, query, evaluasi model, simulasi persediaan, dan bukti pengujian pembaruan tersedia. Status pengumpulan per tahap ada di [checklist](CHECKLIST.md). Data baru dari penggunaan operasional, konfirmasi pemantau, dan review pihak lain masih terbuka.
