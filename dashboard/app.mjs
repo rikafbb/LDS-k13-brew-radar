@@ -1,4 +1,5 @@
 import { recommendedUnits, simulate } from '/plan.mjs';
+import { call } from '/transport.mjs';
 
 const byId=id=>document.getElementById(id);
 const project=byId('project'), branch=byId('branch'), status=byId('status'), result=byId('result');
@@ -9,7 +10,7 @@ const number=new Intl.NumberFormat('id-ID',{maximumFractionDigits:2});
 const dates=new Intl.DateTimeFormat('id-ID',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
 const scroller=new Intl.DateTimeFormat('id-ID',{month:'short',year:'2-digit',timeZone:'UTC'});
 const weekdays=['Min','Sen','Sel','Rab','Kam','Jum','Sab'];
-let projects=[], report=null, view='overview', requestId=0, selectedProduct='', reviewMode=false;
+let projects=[], report=null, view='overview', requestId=0, selectedProduct='', reviewMode=false, browserMode=false, importing=false;
 let settings={capacity:null,buffer:5};
 
 const esc=value=>String(value??'—').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -23,12 +24,6 @@ function message(text,bad=false){
   status.textContent=text;
   status.classList.toggle('bad',bad);
 }
-async function call(path,body){
-  const res=await fetch(path,body===undefined?{}:{method:'POST',body});
-  const payload=await res.json();
-  if(!res.ok)throw Error(payload.error);
-  return payload;
-}
 function options(select,items,selected){
   select.replaceChildren(...items.map(([id,text])=>new Option(text,id)));
   if(items.some(([id])=>String(id)===String(selected)))select.value=selected;
@@ -41,7 +36,7 @@ async function loadProjects(selected){
 }
 async function load(store,{background=false}={}){
   const request=++requestId, active=activeProject();
-  for(const id of ['upload','manual'])byId(id).querySelector('button').disabled=!active;
+  updateDataControls();
   if(!active){
     options(branch,[]);
     branch.disabled=true;
@@ -54,7 +49,7 @@ async function load(store,{background=false}={}){
   report=data;
   options(branch,report.branches.map(item=>[item.cabang,item.cabang]),report.store);
   branch.disabled=!report.branches.length;
-  byId('inbox').textContent='Folder proyek: data/masuk/'+active.id+'/. Server memeriksanya secara berkala selama berjalan.';
+  if(!browserMode)byId('inbox').textContent='Folder proyek: data/masuk/'+active.id+'/. Server memeriksanya secara berkala selama berjalan.';
   render();
 }
 
@@ -185,6 +180,16 @@ function renderPlan(){
   capacity.oninput=buffer.oninput=draw;
   draw();
 }
+function updateDataControls(){
+  const active=activeProject(), editable=Boolean(active&&!active.demo);
+  for(const id of ['upload','manual'])byId(id).querySelector('button').disabled=!editable||importing;
+  byId('private-backup').disabled=!editable||importing;
+  byId('import-context').textContent=active?.demo?'Buat proyek sendiri untuk mengimpor CSV. Proyek demo bersifat baca-saja.':
+    active?'Tujuan impor: '+active.name+'. Gunakan format template CSV.':'Buat proyek sebelum mengimpor transaksi.';
+  byId('add').textContent=active?.demo?'Pakai data sendiri':'Tambah data';
+  const demoCredit=byId('demo-credit');
+  if(demoCredit)demoCredit.hidden=!active?.demo;
+}
 function renderHistory(){
   const {logs=[],evaluation=[]}=report??{};
   byId('data-history').innerHTML=panel('Riwayat impor','Data terbaru muncul setelah impor berhasil.',
@@ -198,6 +203,7 @@ function render(){
   result.hidden=dataView;dataTools.hidden=!dataView;
   const active=activeProject();
   byId('context').querySelector('strong').textContent=active?.name??'Workspace';
+  updateDataControls();
   byId('period').textContent=report?.period.count?date(report.period.first)+' – '+date(report.period.last):'Belum ada transaksi';
   if(dataView){renderHistory();return}
   if(!active || !report?.period.count){
@@ -233,7 +239,7 @@ navigation.onclick=event=>{
   if(next)openView(next);
 };
 window.addEventListener('hashchange',()=>openView(location.hash.slice(1),false));
-byId('add').onclick=()=>openView('data');
+byId('add').onclick=()=>{openView('data');if(activeProject()?.demo)byId('create').elements.name.focus()};
 project.onchange=handler(()=>load());
 branch.onchange=handler(()=>load(branch.value));
 byId('create').onsubmit=handler(async event=>{
@@ -241,31 +247,59 @@ byId('create').onsubmit=handler(async event=>{
   const created=await call('/api/projects',JSON.stringify({name:form.get('name'),currency:String(form.get('currency')).trim().toUpperCase()}));
   await loadProjects(created.id);event.target.reset();message('Proyek dibuat. Impor data saat siap.');
 });
-async function importData(csv){
-  const active=activeProject();
-  if(!active)throw Error('Buat atau pilih proyek.');
-  const outcome=await call('/api/projects/'+active.id+'/import',csv);
-  await load(branch.value);
-  message(num(outcome.added)+' transaksi ditambahkan. '+num(outcome.duplicates)+' duplikat identik dilewati.');
+async function importData(read,active){
+  if(!active || active.demo)throw Error('Buat atau pilih proyek sendiri.');
+  if(importing)return;
+  importing=true;
+  updateDataControls();
+  message('Memeriksa transaksi di '+active.name+'…');
+  try{
+    const csv=await read();
+    const outcome=await call('/api/projects/'+active.id+'/import',csv);
+    await load(branch.value);
+    message(num(outcome.added)+' transaksi ditambahkan ke '+active.name+'. '+num(outcome.duplicates)+' duplikat identik dilewati.');
+  }catch(error){
+    try{await load(branch.value)}catch{/* The original import error has priority. */}
+    throw error;
+  }finally{
+    importing=false;
+    updateDataControls();
+  }
 }
 byId('upload').onsubmit=handler(async event=>{
+  const active=activeProject();
   const file=new FormData(event.target).get('csv');
   if(file.size>40*1024*1024)throw Error('Batas berkas 40 MB.');
-  await importData(await file.text());event.target.reset();
+  await importData(()=>file.text(),active);event.target.reset();
 });
 byId('manual').onsubmit=handler(async event=>{
   const form=new FormData(event.target);
   const row=keys.split(',').map(k=>'"'+String(form.get(k)).replaceAll('"','""')+'"').join(',');
-  await importData(keys+'\r\n'+row);event.target.reset();
+  await importData(()=>keys+'\r\n'+row,activeProject());event.target.reset();
 });
-byId('refresh').onclick=handler(async()=>{
+byId('private-backup').onclick=handler(async()=>{
+  const active=activeProject();
+  if(!active || active.demo)return;
+  const csv=await call('/api/projects/'+active.id+'/export');
+  const link=document.createElement('a');
+  const objectUrl=URL.createObjectURL(new Blob(['\ufeff',csv],{type:'text/csv;charset=utf-8'}));
+  link.href=objectUrl;link.download='brew-radar-proyek-'+active.id+'.csv';
+  document.body.append(link);link.click();link.remove();
+  setTimeout(()=>URL.revokeObjectURL(objectUrl),1000);
+  message('Cadangan CSV proyek sudah disiapkan.');
+});byId('refresh').onclick=handler(async()=>{
   const rows=await call('/api/refresh','{}');
   await load(branch.value);
   const warnings=rows.filter(x=>x.status==='PERINGATAN').length;
   message(rows.reduce((n,row)=>n+(row.added??0),0)+' transaksi baru. '+warnings+' peringatan.',warnings>0);
 });
 async function start(){
-  reviewMode=(await call('/api/config')).review;
+  const config=await call('/api/config');
+  reviewMode=config.review;
+  browserMode=Boolean(config.browser);
+  byId('browser-data-info').hidden=!browserMode;
+  byId('folder-mode').hidden=browserMode;
+  if(browserMode)document.querySelector('.workspace-note').lastChild.textContent=' Penyimpanan browser';
   if(reviewMode){
     byId('add').hidden=true;
     navigation.querySelector('[data-view="data"]').hidden=true;

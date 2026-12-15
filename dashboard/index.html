@@ -27,8 +27,9 @@
   <div id="result"></div>
   <section id="data-tools" hidden>
     <div class="page-heading"><div><p class="kicker">Workspace</p><h1>Kelola data</h1><p>Transaksi ditambahkan ke proyek yang sedang dipilih.</p></div><a href="/template.csv" download class="secondary">Unduh template CSV</a></div>
+    <div class="panel glass notice" id="browser-data-info" hidden><div class="panel-head"><div><h2>Data tersimpan di browser ini</h2><p>CSV diproses di perangkat. Pakai profil browser berbeda bila komputer dipakai bersama. Unduh cadangan sebelum menghapus data situs atau pindah perangkat.</p></div><button id="private-backup" class="secondary" type="button" disabled>Unduh cadangan CSV</button></div><p><a href="/contoh.csv" download>Unduh contoh CSV</a></p></div>
     <div class="two data-grid">
-      <div class="panel"><h2>Impor transaksi CSV</h2><p>Gunakan template untuk memeriksa nama kolom dan format tanggal.</p>
+      <div class="panel"><h2>Impor transaksi CSV</h2><p id="import-context">Buat proyek sebelum mengimpor transaksi.</p>
         <form id="upload"><label>Berkas CSV<input name="csv" type="file" accept=".csv,text/csv" required></label><button class="primary">Impor ke proyek ini</button></form>
       </div>
       <div class="panel"><h2>Buat proyek</h2><p>Pakailah satu proyek untuk setiap kumpulan data penjualan.</p>
@@ -44,7 +45,7 @@
         <button class="primary">Simpan transaksi</button>
       </form>
     </details>
-    <div class="panel"><div class="panel-head"><div><h2>Pembaruan dari folder masuk</h2><p id="inbox">Buat proyek untuk menentukan folder masuk.</p></div><button class="secondary" id="refresh" type="button">Periksa sekarang</button></div></div>
+    <div class="panel" id="folder-mode"><div class="panel-head"><div><h2>Pembaruan dari folder masuk</h2><p id="inbox">Buat proyek untuk menentukan folder masuk.</p></div><button class="secondary" id="refresh" type="button">Periksa sekarang</button></div></div>
     <div id="data-history"></div>
   </section>
   <p id="status" role="status" aria-live="polite"></p>

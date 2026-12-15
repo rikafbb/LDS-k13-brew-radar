@@ -27,3 +27,26 @@ h1,h2,h3,p{margin-top:0}h1{font-size:clamp(2.05rem,4.5vw,3.4rem);line-height:1.0
   .metric{padding:12px}
   .metric strong{font-size:1.42rem;overflow-wrap:anywhere}
 }
+
+/* Translucent panels and layered color with high contrast for the analytical views. */
+:root{color-scheme:light;--ink:#20322d;--deep:#183f35;--muted:#496056;--primary:#1f6b53;--line:#c9d9d08a;background:#e7efeb}
+body{background:
+ radial-gradient(ellipse at 92% 3%,#f3dbba9e 0,transparent 28rem),
+ radial-gradient(ellipse at 37% 31%,#c7e2d6 0,transparent 41rem),
+ linear-gradient(145deg,#edf4ed 0,#e5efeb 55%,#edf3ee 100%);background-attachment:fixed}
+.sidebar{background:linear-gradient(158deg,#153329,#1d4b3c 62%,#173c34);box-shadow:5px 0 28px #193c3523;border-right:1px solid #ffffff38}
+.sidebar nav button[aria-current]{background:#e0f3e52c;box-shadow:inset 0 1px #ffffff42,inset 3px 0 #a9e0bd}
+.identity .monogram{background:linear-gradient(140deg,#f2fcf0,#b6dec6);box-shadow:0 7px 20px #102d2773}
+.toolbar{border-color:#91ac9b55}
+.panel,.metric{background:linear-gradient(125deg,#ffffffd4,#f8fff8a8);border:1px solid #ffffffed;
+ box-shadow:0 9px 27px #264c3920,inset 0 1px #fff;backdrop-filter:blur(13px)}
+.metric:first-child{background:linear-gradient(128deg,#f8fff5f0,#dbf0e4bd)}
+.metric strong{color:#173e32}
+.panel-head{margin-bottom:13px}.notice{background:linear-gradient(110deg,#f1fff3e6,#e4f2eebd)}
+.notice p:last-child{margin-bottom:0}.notice a{color:#15513c;font-weight:700;text-decoration-thickness:1px;text-underline-offset:3px}
+input,select{background:#ffffffbc;border-color:#8eab9a99}
+.track{background:#cfdfd6}.track i{background:linear-gradient(90deg,#357b62,#74b78e)}.track i.down{background:linear-gradient(90deg,#a85836,#d9895c)}
+.bar:hover,.bar:focus-within{background:#e0ede6;border-radius:6px}
+.heat .cell:hover{outline:2px solid #183f35;outline-offset:1px}
+@media(prefers-reduced-motion:no-preference){button,input,select,.track i{transition:background-color .16s ease,box-shadow .16s ease,width .24s ease}.primary:hover,.secondary:hover{box-shadow:0 3px 12px #1b433641}}
+@media(max-width:520px){.panel,.metric{backdrop-filter:blur(8px)}.notice .panel-head{display:block}.notice button{margin-top:10px}}

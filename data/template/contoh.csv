@@ -1,0 +1,4 @@
+transaction_id,transaction_date,transaction_time,transaction_qty,store_location,product_detail,product_category,unit_price
+POS001-01,2026-12-15,08:30,2,Kedai Pusat,Es Kopi Susu,Kopi,25000
+POS001-02,2026-12-15,08:30,1,Kedai Pusat,Croissant,Pastry,18000
+POS002-01,2026-12-15,09:05,1,Kedai Selatan,Americano,Kopi,22000

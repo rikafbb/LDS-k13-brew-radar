@@ -38,9 +38,9 @@ Pemeriksaan 15 Desember 2026. [P8](https://atlas.stdsquare.com/tambahan/lab-sain
 - [ ] Konfirmasi apakah replay historis diterima sebagai bukti pengumpulan. Jika dosen meminta empat minggu penggunaan aktual, kumpulkan log baru selama periode yang ditetapkan.
 - [x] Notebook mandiri tanpa workbook lulus seluruh sel Python lokal. Lihat [bukti audit](test/audit-angka.md).
 - [ ] Verifikasi eksekusi notebook di Colab dan minta orang di luar kelompok menguji README. Minta dosen atau pemantau membuka tautan yang telah terbit.
-- [x] Tampilan desktop dan ponsel diuji. Empat analitik memiliki navigasi tersendiri dan opsi impor berada di Kelola data.
+- [x] Uji proyek pribadi mencakup isolasi proyek, penyimpanan setelah reload, validasi, dan kesamaan hasil SQLite browser dengan Node. Tampilan desktop dan ponsel diuji. Empat analitik memiliki navigasi tersendiri dan opsi impor berada di Kelola data.
 - [x] Mode peninjauan baca-saja dari satu database demo diuji. Server membatasi proyek dan menolak unggahan pada mode ini.
-- [x] [Dashboard HTTPS Cloudflare Pages](https://brew-radar-k13.pages.dev/) tayang dan diuji. Versi publik memakai snapshot historis baca-saja. Impor, penyimpanan, dan pembaruan terjadwal tetap dijalankan melalui aplikasi SQLite lokal.
+- [x] [Dashboard HTTPS Cloudflare Pages](https://brew-radar-k13.pages.dev/) tayang dan diuji. Demo Kaggle memakai snapshot historis. Proyek pribadi mendukung impor dan penyimpanan SQLite pada profil browser. Penjadwalan unattended berjalan melalui aplikasi SQLite lokal.
 - [ ] Lengkapi evaluasi akhir dan memo setelah beberapa minggu, lalu terbitkan tag titik cek dan release final sesuai jadwal dosen.
 
 ## Status pengumpulan di GitHub

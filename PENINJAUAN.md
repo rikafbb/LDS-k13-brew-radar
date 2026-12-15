@@ -10,12 +10,12 @@ Mode peninjauan menayangkan empat bagian analitik dari satu proyek demo dalam da
 
 Mode peninjauan tidak memberi akun individual untuk pengguna publik. Pengguna independen mengimpor data sendiri melalui instalasi lokal masing-masing. Pengujian aplikasi membuktikan pembatasan server peninjauan di localhost. Domain, host, dan sertifikat HTTPS belum dipasang pada repo ini.
 
-## Snapshot Cloudflare Pages
+## Cloudflare Pages
 
-Gunakan snapshot baca-saja untuk membagikan demo yang tidak perlu mengakses komputer kelompok. Aset dibuat dari ringkasan SQLite proyek Kaggle yang sudah diperiksa. Snapshot tidak memuat workbook, data transaksi mentah, atau berkas database.
+[Cloudflare Pages](https://brew-radar-k13.pages.dev/) memuat dua alur. Demo Kaggle membaca ringkasan SQLite yang diterbitkan sebagai aset. Proyek pribadi memakai SQLite WebAssembly dan IndexedDB di perangkat pengguna. Tidak ada API untuk mengirim transaksi pribadi. Rahasia, workbook, dan database tidak masuk dalam arsip web.
 
 ```powershell
-node etl/export-review.mjs data/mentah/brew-radar.sqlite 1 work/cloudflare-review
+node etl/export-review.mjs data/mentah/brew-radar.sqlite 1 work/cloudflare-web
 ```
 
-Unggah isi folder hasil ke Cloudflare Pages Direct Upload. Setelah deploy, tes tiga pilihan cabang, empat menu analitik, dan simulasi kapasitas dari URL HTTPS. Dashboard lokal tetap dipakai untuk input, pembaruan terjadwal, dan evaluasi ulang. Ekspor ulang dan deploy ulang snapshot jika data demo yang akan ditinjau berubah.
+Publikasikan isi folder hasil melalui Direct Upload di proyek Pages yang sama. Uji pilihan cabang demo, pembuatan dua proyek pribadi, impor, reload, serta simulasi. Untuk pembaruan scheduled yang berjalan saat browser ditutup, jalankan pipeline folder masuk di server lokal. Ekspor dan deploy ulang jika ingin memperbarui snapshot publik Kaggle.

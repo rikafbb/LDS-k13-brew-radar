@@ -1,1 +1,3 @@
 *.pdf binary
+*.wasm binary
+browser/vendor/sql-wasm.js -text

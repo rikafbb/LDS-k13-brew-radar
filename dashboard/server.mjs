@@ -22,6 +22,7 @@ if(reviewOrigin && !db.prepare('SELECT 1 FROM workspace WHERE id=?').get(reviewI
 const files={
   '/':[ 'index.html','text/html; charset=utf-8' ],
   '/app.mjs':[ 'app.mjs','text/javascript; charset=utf-8' ],
+  '/transport.mjs':[ 'transport.mjs','text/javascript; charset=utf-8' ],
   '/style.css':[ 'style.css','text/css; charset=utf-8' ],
   '/plan.mjs':[ '../preskriptif/plan.mjs','text/javascript; charset=utf-8' ]
 };

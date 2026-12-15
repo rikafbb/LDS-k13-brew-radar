@@ -235,7 +235,9 @@ Lihat [hasil query](sql/tafsiran.md), [uji model](model/hasil-evaluasi.md), [sim
 
 ## Peninjauan lewat URL HTTPS
 
-[Demo resmi Brew Radar di Cloudflare Pages](https://brew-radar-k13.pages.dev/) menampilkan hasil empat analitik dari snapshot SQLite Coffee Shop Sales dan simulasi kapasitas. Untuk impor data dan pembaruan berkala, jalankan aplikasi SQLite lokal.
+[Brew Radar di Cloudflare Pages](https://brew-radar-k13.pages.dev/) menyediakan demo Kaggle dan proyek untuk CSV sendiri. Pilih **Pakai data sendiri**, buat proyek, lalu impor CSV. SQLite di browser memproses berkas dan menyimpan proyek pada profil browser. Unduh cadangan CSV jika perlu memindahkan data ke perangkat lain. Untuk pemindaian folder dan penjadwalan unattended, gunakan aplikasi SQLite lokal.
+
+Lihat [panduan pengguna dan format delapan kolom](PANDUAN-CSV.md), [template](data/template/template.csv), dan [contoh teruji](data/template/contoh.csv).
 
 
 Versi lokal mendukung input dan impor. Jika dosen perlu mengakses melalui tautan, jalankan mode peninjauan pada host dengan reverse proxy HTTPS. Buat SQLite khusus demo dari workbook Kaggle pada instalasi terpisah. Gunakan salinan database demo tersebut di host peninjauan. Jangan gunakan database yang berisi transaksi pengguna nyata.
