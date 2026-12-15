@@ -1,4 +1,7 @@
 # LDS-k13-brew-radar
+
+[Lihat Papan Status proyek](PAPAN-STATUS.md) untuk progres TK1 dan target release.
+
 # ☕ brew-radar
 ### Turning Coffee Transactions into Business Insights
 
