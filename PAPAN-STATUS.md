@@ -21,3 +21,10 @@ Status TK1: draf keputusan dan kamus data tersedia untuk review. Sumber tambahan
 ## Implementasi dan pengujian
 
 Dashboard lokal, query, evaluasi model, simulasi persediaan, dan bukti pengujian pembaruan tersedia. Status pengumpulan per tahap ada di [checklist](CHECKLIST.md). Data baru dari penggunaan operasional, konfirmasi pemantau, dan review pihak lain masih terbuka.
+
+
+## Dashboard peninjauan
+
+[Demo Brew Radar di Cloudflare Pages](https://brew-radar-k13.pages.dev/) sudah tayang dan diuji. Versi ini menampilkan empat analitik dan simulasi stok dari ringkasan database historis Kaggle. Entri dan impor transaksi tetap di aplikasi lokal.
+
+Lihat [hasil uji Cloudflare](test/verifikasi-cloudflare.md) dan [serah terima Tugas Besar](00-admin/serah-terima-tugas-besar.md). Penerimaan replay, uji pihak luar, dan pengumpulan release tetap perlu dicatat.
