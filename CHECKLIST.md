@@ -32,7 +32,8 @@ Pemeriksaan 15 Desember 2026. [P8](https://atlas.stdsquare.com/tambahan/lab-sain
 - [x] Proyek terpisah per dataset. Form transaksi dan impor CSV tanpa ketergantungan pada Kaggle saat input baru.
 - [x] Pemindaian CSV lokal berkala, penolakan batch invalid, penanganan duplikat, log, dan evaluasi ulang setelah perubahan teruji. Dua refresh berturut-turut lulus pada database uji yang terpisah.
 - [x] Memo, laporan, slide PDF dan notebook audit disiapkan dari bukti historis.
-- [ ] Kumpulkan transaksi aktual atau data baru yang boleh digunakan selama beberapa minggu. Data uji tidak dihitung sebagai log operasional.
+- [x] Empat pembaruan mingguan direplay dari transaksi asli Kaggle. Keempat batch dan 36 evaluasi ulang terdokumentasi. Ini bukti simulasi historis.
+- [ ] Konfirmasi apakah replay historis diterima sebagai bukti pengumpulan. Jika dosen meminta empat minggu penggunaan aktual, kumpulkan log baru selama periode yang ditetapkan.
 - [ ] Uji README oleh orang di luar kelompok dan jalankan notebook di Colab. Verifikasi akses dosen lewat URL yang dipilih tim.
 - [x] Tampilan desktop dan ponsel diuji. Empat analitik memiliki navigasi tersendiri dan opsi impor berada di Kelola data.
 - [x] Mode peninjauan baca-saja dari satu database demo diuji. Server membatasi proyek dan menolak unggahan pada mode ini.

@@ -238,3 +238,11 @@ Lihat [hasil query](sql/tafsiran.md), [uji model](model/hasil-evaluasi.md), [sim
 Versi lokal mendukung input dan impor. Jika dosen perlu mengakses melalui tautan, jalankan mode peninjauan pada host dengan reverse proxy HTTPS. Buat SQLite khusus demo dari workbook Kaggle pada instalasi terpisah. Gunakan salinan database demo tersebut di host peninjauan. Jangan gunakan database yang berisi transaksi pengguna nyata.
 
 Atur `BREW_REVIEW_ORIGIN=https://dashboard.domain-kelompok`, `BREW_REVIEW_PROJECT=1`, dan `BREW_DB` ke database demo. Server menampilkan satu proyek dan menolak perubahan dari web. Jadikan `127.0.0.1:3476` sebagai upstream reverse proxy dan teruskan host eksternal sesuai origin. Jika server berada dalam jaringan container privat, opsi `BREW_BIND=0.0.0.0` tersedia khusus mode peninjauan. Sediakan akses database baca pada akun proses. Lihat [langkah persiapan publikasi](PENINJAUAN.md).
+
+## Ulangi empat pembaruan dengan data historis
+
+```powershell
+node etl/replay.mjs data/mentah/coffee.csv log/replay
+```
+
+Skrip membangun database sementara dari 116.057 transaksi hingga 2 Juni 2023. Empat batch transaksi asli berikutnya dimasukkan melalui folder masuk yang sama dengan proses operasional. Setiap batch diuji ulang agar tidak menggandakan data. Hasilnya mencakup jumlah transaksi, MAE per produk-cabang, dan simulasi stok. Bukti ini ditandai sebagai replay historis karena dijalankan dalam satu sesi.
